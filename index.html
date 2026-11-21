@@ -3,30 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>پخش زنده</title>
+    <title>پخش در VLC</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--tg-theme-bg-color, #17212b);
-            color: var(--tg-theme-text-color, #ffffff);
-            margin: 0; padding: 0;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            height: 100vh; text-align: center;
-        }
-        .container { width: 100%; height: 100%; display: flex; flex-direction: column; }
-        video { width: 100%; height: 100%; object-fit: contain; background-color: #000; }
-        .status-bar { padding: 10px; font-size: 14px; }
-        .error { color: #ff6b6b; }
-        .loading { color: #f1c40f; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--tg-theme-bg-color, #17212b); color: var(--tg-theme-text-color, #ffffff); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+        .container { padding: 20px; background-color: var(--tg-theme-secondary-bg-color, #232e3c); border-radius: 12px; max-width: 90%; width: 320px; }
+        h2 { margin-top: 0; font-size: 1.2rem; }
+        .btn { background-color: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #ffffff); border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 20px; width: 100%; box-sizing: border-box; font-weight: bold; }
+        .btn:active { opacity: 0.8; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="status-bar" id="status">در حال بارگذاری پلیر...</div>
-        <video id="video" controls playsinline webkit-playsinline></video>
+        <h2 id="title">آماده انتقال به VLC</h2>
+        <p id="status">برای پخش با کیفیت بالا و بدون محدودیت، روی دکمه زیر کلیک کنید.</p>
+        <button id="vlc-btn" class="btn">باز کردن در VLC</button>
     </div>
 
     <script>
@@ -35,73 +26,34 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const streamUrl = urlParams.get('url');
-        const video = document.getElementById('video');
+
+        const btn = document.getElementById('vlc-btn');
         const statusEl = document.getElementById('status');
+        const titleEl = document.getElementById('title');
 
         if (!streamUrl) {
             statusEl.innerText = 'خطا: لینک استریم یافت نشد.';
-            statusEl.className = 'error';
+            btn.disabled = true;
         } else {
-            if (Hls.isSupported()) {
-                statusEl.innerText = 'در حال اتصال به استریم...';
-                statusEl.className = 'loading';
+            btn.addEventListener('click', () => {
+                const isAndroid = /android/i.test(navigator.userAgent);
+                let finalUrl;
 
-                const hls = new Hls({
-                    enableWorker: true,
-                    lowLatencyMode: true,
-                    liveDurationInfinity: true,
-                    // این بخش برای دور زدن محدودیت تلی‌ویبیون اضافه شده است
-                    xhrSetup: function(xhr, url) {
-                        xhr.setRequestHeader('Referer', 'https://www.telewebion.ir/');
-                        xhr.setRequestHeader('Origin', 'https://www.telewebion.ir');
-                    }
-                });
-
-                hls.loadSource(streamUrl);
-                hls.attachMedia(video);
+                if (isAndroid) {
+                    // دستور استاندارد برای باز کردن لینک در VLC در اندروید
+                    const cleanUrl = streamUrl.replace(/^https?:\/\//, '');
+                    const scheme = streamUrl.startsWith('https') ? 'https' : 'http';
+                    finalUrl = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;end`;
+                } else {
+                    // دستور برای iOS (آیفون)
+                    finalUrl = 'vlc://' + encodeURIComponent(streamUrl);
+                }
                 
-                hls.on(Hls.Events.MANIFEST_PARSED, function() {
-                    statusEl.innerText = 'استریم متصل شد. در حال پخش...';
-                    statusEl.className = 'loading';
-                    video.play().catch(e => {
-                        statusEl.innerText = 'برای شروع پخش، روی دکمه Play کلیک کنید.';
-                    });
-                });
-
-                hls.on(Hls.Events.ERROR, function(event, data) {
-                    if (data.fatal) {
-                        switch(data.type) {
-                            case Hls.ErrorTypes.NETWORK_ERROR:
-                                statusEl.innerText = 'خطای شبکه یا محدودیت IP (در صورت نیاز VPN روشن کنید).';
-                                statusEl.className = 'error';
-                                hls.startLoad();
-                                break;
-                            case Hls.ErrorTypes.MEDIA_ERROR:
-                                statusEl.innerText = 'خطای پخش رسانه. در حال تلاش مجدد...';
-                                hls.recoverMediaError();
-                                break;
-                            default:
-                                statusEl.innerText = 'خطای پخش استریم. لینک ممکن است معتبر نباشد.';
-                                statusEl.className = 'error';
-                                hls.destroy();
-                                break;
-                        }
-                    }
-                });
-            } 
-            else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                video.src = streamUrl;
-                video.addEventListener('loadedmetadata', function() {
-                    statusEl.innerText = '';
-                    video.play().catch(e => {
-                        statusEl.innerText = 'برای شروع پخش، روی دکمه Play کلیک کنید.';
-                    });
-                });
-            } 
-            else {
-                statusEl.innerText = 'مرورگر شما از پخش این ویدیو پشتیبانی نمی‌کند.';
-                statusEl.className = 'error';
-            }
+                // تلاش برای باز کردن VLC
+                window.location.href = finalUrl;
+                titleEl.innerText = 'در حال انتقال...';
+                statusEl.innerText = 'اگر VLC باز نشد، یک بار دیگر تلاش کنید.';
+            });
         }
     </script>
 </body>
