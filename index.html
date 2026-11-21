@@ -1,55 +1,72 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>پخش در VLC</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--tg-theme-bg-color, #17212b); color: var(--tg-theme-text-color, #ffffff); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
-        .container { padding: 20px; background-color: var(--tg-theme-secondary-bg-color, #232e3c); border-radius: 12px; max-width: 90%; width: 320px; }
-        .btn { background-color: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #ffffff); border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 20px; width: 100%; box-sizing: border-box; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>پخش در VLC</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--tg-theme-bg-color, #17212b); color: var(--tg-theme-text-color, #ffffff); display:flex; align-items:center; justify-content:center; height:100vh; margin:0; text-align:center; }
+  .container { padding:20px; background-color: var(--tg-theme-secondary-bg-color, #232e3c); border-radius:12px; max-width:90%; width:320px; }
+  .btn { display:block; background-color: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #fff); border:none; padding:12px 24px; border-radius:8px; font-size:16px; margin-top:14px; width:100%; box-sizing:border-box; font-weight:bold; text-decoration:none; cursor:pointer; }
+  .btn.sec { background:transparent; border:1px solid #888; color:inherit; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h2 id="title">آماده انتقال به VLC</h2>
-        <p id="status">برای پخش، روی دکمه زیر کلیک کنید.</p>
-        <button id="vlc-btn" class="btn">باز کردن در VLC</button>
-    </div>
+<div class="container">
+  <h2 id="title">آماده انتقال به VLC</h2>
+  <p id="status">برای پخش، روی دکمه زیر کلیک کنید.</p>
+  <a id="vlc-btn" class="btn" href="#">باز کردن در VLC</a>
+  <button id="copy-btn" class="btn sec">کپی لینک</button>
+</div>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand(); 
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const streamUrl = urlParams.get('url');
-        const btn = document.getElementById('vlc-btn');
+const params    = new URLSearchParams(location.search);
+const streamUrl = params.get('url');
+const inTelegram = !!tg.initData;          // داخل مینی‌اپ تلگرام؟
+const ua = navigator.userAgent;
+const isAndroid = /android/i.test(ua);
+const isIOS = /iphone|ipad|ipod/i.test(ua);
 
-        if (!streamUrl) {
-            document.getElementById('status').innerText = 'خطا: لینک استریم یافت نشد.';
-            btn.disabled = true;
-        } else {
-            btn.addEventListener('click', () => {
-                const isAndroid = /android/i.test(navigator.userAgent);
-                let finalUrl;
+function buildVlcUrl(url) {
+  if (isAndroid) {
+    const u = new URL(url);
+    const scheme = u.protocol.replace(':', '');
+    return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${scheme};action=android.intent.action.VIEW;type=video/*;package=org.videolan.vlc;end`;
+  }
+  if (isIOS) {
+    return 'vlc-x-callback://x-callback-url/stream?url=' + encodeURIComponent(url);
+  }
+  return 'vlc://' + url;   // دسکتاپ (بدون encode)
+}
 
-                if (isAndroid) {
-                    const cleanUrl = streamUrl.replace(/^https?:\/\//, '');
-                    const scheme = streamUrl.startsWith('https') ? 'https' : 'http';
-                    // افزودن browser_fallback_url برای دور زدن محدودیت تلگرام
-                    finalUrl = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.browser_fallback_url=${encodeURIComponent(streamUrl)};end`;
-                } else {
-                    finalUrl = 'vlc://' + encodeURIComponent(streamUrl);
-                }
-                
-                window.location.href = finalUrl;
-                document.getElementById('title').innerText = 'در حال انتقال...';
-                document.getElementById('status').innerText = 'اگر VLC باز نشد، یک بار دیگر تلاش کنید.';
-                
-            });
-            <script src="https://cdn.jsdelivr.net/gh/dontbug/tg-hint/dist/tg-hint.min.js"
-        }
-    </script>
+const btn = document.getElementById('vlc-btn');
+const status = document.getElementById('status');
+
+document.getElementById('copy-btn').onclick = () => {
+  navigator.clipboard?.writeText(streamUrl).then(() => status.innerText = 'لینک کپی شد.');
+};
+
+if (!streamUrl) {
+  status.innerText = 'خطا: لینک استریم یافت نشد.';
+  btn.style.display = 'none';
+} else if (inTelegram) {
+  // داخل تلگرام: صفحه را در مرورگر اصلی گوشی باز کن
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const external = location.origin + location.pathname + '?url=' + encodeURIComponent(streamUrl);
+    tg.openLink(external);
+  });
+} else {
+  // بیرون از تلگرام (مرورگر اصلی): VLC را صدا بزن
+  const target = buildVlcUrl(streamUrl);
+  btn.href = target;
+  document.getElementById('title').innerText = 'در حال انتقال به VLC...';
+  setTimeout(() => { location.href = target; }, 300);
+}
+</script>
 </body>
 </html>
