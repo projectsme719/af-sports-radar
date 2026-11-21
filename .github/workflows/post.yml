@@ -1,0 +1,35 @@
+name: post-matches
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: post-matches
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Poll match status (peak window only)
+        run: node scripts/poll.mjs || true
+        env:
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+      - name: Post / edit messages
+        run: node scripts/post.mjs
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_ID: ${{ secrets.ADMIN_ID }}
+          CHANNEL_ID: '-1004402889429'
+          BOT_USERNAME: 'Intl_AhmadSharaBot'
+          APP_SHORT_NAME: 'tv'
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add state.json live.json status.json quota.json
+          git diff --staged --quiet || (git commit -m "state" && git pull --rebase && git push)
