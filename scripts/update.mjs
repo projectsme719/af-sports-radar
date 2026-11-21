@@ -6,19 +6,19 @@ const MAX_PER_CAT = 12;
 const CATS = {
   football: { title: '⚽ فوتبال', keywords: ['football', 'soccer', 'futbol', 'fútbol', 'calcio'] },
   futsal:   { title: '🏟 فوتسال', keywords: ['futsal'] },
-  fight:    { title: '🥊 رزمی',   keywords: ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo'] }
+  fight:    { title: '🥊 رزمی',   keywords: ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo', 'ufc', 'pfl', 'bellator'] }
 };
 
 // کانال‌های ثابت: تست نمی‌شوند، چون سرور GitHub در آمریکاست
 // و استریم‌های ایرانی را اشتباهاً «مرده» تشخیص می‌دهد
 const PINNED = [
-  { name: 'IRIB Varzesh (ایران)', url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8' },
-  { name: 'Varzish TV', url: 'https://af.ayas.ir/hls2/varzeshtv.m3u8' },
-  { name: 'Persian Sport', url: 'http://cp11.adabmedia.com/hls2/persiana.m3u8' },
-  { name: 'IRTV 3 (صدا و سیما)', url: 'https://ncdn.telewebion.ir/tv3/live/playlist.m3u8' },
-  { name: 'Türkmen Sporty', url: 'https://alpha.tv.online.tm/hls/ch004.m3u8' },
-  { name: 'beIN Sports 1 (Xtra)', url: 'https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8' },
-  { name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' }
+  { key: 'varzesh',   name: 'IRIB Varzesh (ایران)', url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8' },
+  { key: 'varzishtv', name: 'Varzish TV', url: 'https://af.ayas.ir/hls2/varzeshtv.m3u8' },
+  { key: 'persiana',  name: 'Persian Sport', url: 'http://cp11.adabmedia.com/hls2/persiana.m3u8' },
+  { key: 'irtv3',     name: 'IRTV 3 (صدا و سیما)', url: 'https://ncdn.telewebion.ir/tv3/live/playlist.m3u8' },
+  { key: 'turkmen',   name: 'Türkmen Sporty', url: 'https://alpha.tv.online.tm/hls/ch004.m3u8' },
+  { key: 'bein1',     name: 'beIN Sports 1 (Xtra)', url: 'https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8' },
+  { key: 'bein_es',   name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' }
 ];
 
 async function alive(url) {
@@ -54,6 +54,19 @@ function parse(text) {
   return items;
 }
 
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+const usedKeys = new Set(PINNED.map(c => c.key));
+const usedUrls = new Set(PINNED.map(c => c.url));
+
+function assignKey(name) {
+  const base = slug(name) || 'ch';
+  let k = base;
+  let i = 2;
+  while (usedKeys.has(k)) k = `${base}_${i++}`;
+  usedKeys.add(k);
+  return k;
+}
+
 const res = await fetch(SRC);
 if (!res.ok) {
   console.log('source unavailable, keeping old file');
@@ -69,13 +82,16 @@ const categories = [{ id: 'main', title: '📺 شبکه‌های اصلی', chan
 
 for (const [id, cat] of Object.entries(CATS)) {
   const cands = all.filter(c => cat.keywords.some(k => c.name.toLowerCase().includes(k)));
-  const unique = [...new Map(cands.map(c => [c.url, c])).values()];
+  const unique = [...new Map(cands.map(c => [c.url, c])).values()].filter(c => !usedUrls.has(c.url));
   const good = [];
   for (let i = 0; i < unique.length && good.length < MAX_PER_CAT; i += 10) {
     const batch = unique.slice(i, i + 10);
     const ok = await Promise.all(batch.map(c => alive(c.url)));
     batch.forEach((c, k) => {
-      if (ok[k] && good.length < MAX_PER_CAT) good.push(c);
+      if (ok[k] && good.length < MAX_PER_CAT) {
+        usedUrls.add(c.url);
+        good.push({ key: assignKey(c.name), name: c.name, url: c.url });
+      }
     });
   }
   categories.push({ id, title: cat.title, channels: good });
