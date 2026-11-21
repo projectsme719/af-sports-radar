@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>پخش زنده</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- کتابخانه hls.js برای پخش m3u8 -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <style>
         body {
@@ -43,17 +42,19 @@
             statusEl.innerText = 'خطا: لینک استریم یافت نشد.';
             statusEl.className = 'error';
         } else {
-            // تشخیص پشتیبانی مرورگر از HLS
             if (Hls.isSupported()) {
                 statusEl.innerText = 'در حال اتصال به استریم...';
                 statusEl.className = 'loading';
 
                 const hls = new Hls({
-                    // تنظیمات برای پایداری بیشتر در وب‌ویو تلگرام
                     enableWorker: true,
                     lowLatencyMode: true,
-                    liveDurationInfinity: true, // برای استریم‌های زنده
-                    startPosition: -1, // شروع از آخرین لحظه لایو
+                    liveDurationInfinity: true,
+                    // این بخش برای دور زدن محدودیت تلی‌ویبیون اضافه شده است
+                    xhrSetup: function(xhr, url) {
+                        xhr.setRequestHeader('Referer', 'https://www.telewebion.ir/');
+                        xhr.setRequestHeader('Origin', 'https://www.telewebion.ir');
+                    }
                 });
 
                 hls.loadSource(streamUrl);
@@ -71,7 +72,8 @@
                     if (data.fatal) {
                         switch(data.type) {
                             case Hls.ErrorTypes.NETWORK_ERROR:
-                                statusEl.innerText = 'خطای شبکه. در حال تلاش مجدد...';
+                                statusEl.innerText = 'خطای شبکه یا محدودیت IP (در صورت نیاز VPN روشن کنید).';
+                                statusEl.className = 'error';
                                 hls.startLoad();
                                 break;
                             case Hls.ErrorTypes.MEDIA_ERROR:
@@ -87,19 +89,13 @@
                     }
                 });
             } 
-            // برای مرورگرهایی مثل Safari که پشتیبانی بومی از HLS دارند
             else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                statusEl.innerText = 'در حال اتصال (پخش بومی)...';
                 video.src = streamUrl;
                 video.addEventListener('loadedmetadata', function() {
                     statusEl.innerText = '';
                     video.play().catch(e => {
                         statusEl.innerText = 'برای شروع پخش، روی دکمه Play کلیک کنید.';
                     });
-                });
-                video.addEventListener('error', function() {
-                    statusEl.innerText = 'خطا در پخش استریم.';
-                    statusEl.className = 'error';
                 });
             } 
             else {
