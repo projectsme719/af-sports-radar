@@ -9,8 +9,8 @@ const CATS = {
   fight:    { title: '🥊 رزمی',   keywords: ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo'] }
 };
 
-// کانال‌های ثابت شما: تست نمی‌شوند، چون سرور GitHub در آمریکاست و
-// استریم‌های ایرانی را اشتباهاً «مرده» تشخیص می‌دهد
+// کانال‌های ثابت: تست نمی‌شوند، چون سرور GitHub در آمریکاست
+// و استریم‌های ایرانی را اشتباهاً «مرده» تشخیص می‌دهد
 const PINNED = [
   { name: 'IRIB Varzesh (ایران)', url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8' },
   { name: 'Varzish TV', url: 'https://af.ayas.ir/hls2/varzeshtv.m3u8' },
@@ -30,7 +30,9 @@ async function alive(url) {
     if (!r.ok) return false;
     const txt = (await r.text()).slice(0, 3000);
     return txt.includes('#EXTM3U');
-  } catch { return false; }
+  } catch {
+    return false;
+  }
 }
 
 function parse(text) {
@@ -42,20 +44,26 @@ function parse(text) {
     let j = i + 1;
     while (j < lines.length && (lines[j].startsWith('#') || !lines[j].trim())) j++;
     const url = (lines[j] || '').trim();
-    if (!name || !url.startsWith('https://')) continue;     // فقط https
+    if (!name || !url.startsWith('https://')) continue;      // فقط https
     if (/geo-blocked/i.test(name)) continue;
     let host = '';
     try { host = new URL(url).hostname; } catch { continue; }
-    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) continue;         // آدرس IP خام را رد کن
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) continue;          // آدرس IP خام را رد کن
     items.push({ name: name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), url });
   }
   return items;
 }
 
 const res = await fetch(SRC);
-if (!res.ok) { console.log('source unavailable, keeping old file'); process.exit(0); }
+if (!res.ok) {
+  console.log('source unavailable, keeping old file');
+  process.exit(0);
+}
 const all = parse(await res.text());
-if (!all.length) { console.log('no items, keeping old file'); process.exit(0); }
+if (!all.length) {
+  console.log('no items, keeping old file');
+  process.exit(0);
+}
 
 const categories = [{ id: 'main', title: '📺 شبکه‌های اصلی', channels: PINNED }];
 
@@ -66,10 +74,15 @@ for (const [id, cat] of Object.entries(CATS)) {
   for (let i = 0; i < unique.length && good.length < MAX_PER_CAT; i += 10) {
     const batch = unique.slice(i, i + 10);
     const ok = await Promise.all(batch.map(c => alive(c.url)));
-    batch.forEach((c, k) => { if (ok[k] && good.length < MAX_PER_CAT) good.push(c); });
+    batch.forEach((c, k) => {
+      if (ok[k] && good.length < MAX_PER_CAT) good.push(c);
+    });
   }
   categories.push({ id, title: cat.title, channels: good });
 }
 
-fs.writeFileSync('channels.json', JSON.stringify({ updated: new Date().toISOString(), categories }, null, 2));
+fs.writeFileSync(
+  'channels.json',
+  JSON.stringify({ updated: new Date().toISOString(), categories }, null, 2)
+);
 console.log('done', categories.map(c => `${c.id}:${c.channels.length}`).join(' '));
