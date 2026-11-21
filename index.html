@@ -8,15 +8,13 @@
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--tg-theme-bg-color, #17212b); color: var(--tg-theme-text-color, #ffffff); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
         .container { padding: 20px; background-color: var(--tg-theme-secondary-bg-color, #232e3c); border-radius: 12px; max-width: 90%; width: 320px; }
-        h2 { margin-top: 0; font-size: 1.2rem; }
         .btn { background-color: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #ffffff); border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 20px; width: 100%; box-sizing: border-box; font-weight: bold; }
-        .btn:active { opacity: 0.8; }
     </style>
 </head>
 <body>
     <div class="container">
         <h2 id="title">آماده انتقال به VLC</h2>
-        <p id="status">برای پخش با کیفیت بالا و بدون محدودیت، روی دکمه زیر کلیک کنید.</p>
+        <p id="status">برای پخش، روی دکمه زیر کلیک کنید.</p>
         <button id="vlc-btn" class="btn">باز کردن در VLC</button>
     </div>
 
@@ -26,13 +24,10 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const streamUrl = urlParams.get('url');
-
         const btn = document.getElementById('vlc-btn');
-        const statusEl = document.getElementById('status');
-        const titleEl = document.getElementById('title');
 
         if (!streamUrl) {
-            statusEl.innerText = 'خطا: لینک استریم یافت نشد.';
+            document.getElementById('status').innerText = 'خطا: لینک استریم یافت نشد.';
             btn.disabled = true;
         } else {
             btn.addEventListener('click', () => {
@@ -40,19 +35,17 @@
                 let finalUrl;
 
                 if (isAndroid) {
-                    // دستور استاندارد برای باز کردن لینک در VLC در اندروید
                     const cleanUrl = streamUrl.replace(/^https?:\/\//, '');
                     const scheme = streamUrl.startsWith('https') ? 'https' : 'http';
-                    finalUrl = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;end`;
+                    // افزودن browser_fallback_url برای دور زدن محدودیت تلگرام
+                    finalUrl = `intent://${cleanUrl}#Intent;scheme=${scheme};package=org.videolan.vlc;S.browser_fallback_url=${encodeURIComponent(streamUrl)};end`;
                 } else {
-                    // دستور برای iOS (آیفون)
                     finalUrl = 'vlc://' + encodeURIComponent(streamUrl);
                 }
                 
-                // تلاش برای باز کردن VLC
                 window.location.href = finalUrl;
-                titleEl.innerText = 'در حال انتقال...';
-                statusEl.innerText = 'اگر VLC باز نشد، یک بار دیگر تلاش کنید.';
+                document.getElementById('title').innerText = 'در حال انتقال...';
+                document.getElementById('status').innerText = 'اگر VLC باز نشد، یک بار دیگر تلاش کنید.';
             });
         }
     </script>
