@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج کانال‌ها</title>
+<style>
+  body { font-family: sans-serif; padding: 16px; }
+  button { width: 100%; padding: 14px; font-size: 16px; margin: 8px 0; }
+  textarea { width: 100%; height: 55vh; direction: ltr; font-size: 12px; }
+</style>
+</head>
+<body>
+<h3>استخراج کانال‌های ورزشی</h3>
+<button id="go">دریافت و استخراج</button>
+<button id="copy">کپی نتیجه</button>
+<p id="info"></p>
+<textarea id="out" readonly></textarea>
+
+<script>
+const SRC = 'https://iptv-org.github.io/iptv/categories/sports.m3u';
+const kw = {
+  football: ['football', 'soccer', 'futbol', 'fútbol', 'calcio'],
+  futsal:   ['futsal'],
+  fight:    ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo']
+};
+const out = document.getElementById('out');
+const info = document.getElementById('info');
+
+document.getElementById('go').onclick = async () => {
+  info.textContent = 'در حال دریافت...';
+  try {
+    const text = await (await fetch(SRC)).text();
+    const lines = text.split(/\r?\n/);
+    const res = { football: [], futsal: [], fight: [] };
+
+    for (let i = 0; i < lines.length; i++) {
+      if (!lines[i].startsWith('#EXTINF')) continue;
+      const name = lines[i].split(',').pop().trim();
+      let j = i + 1;
+      while (j < lines.length && (lines[j].startsWith('#') || !lines[j].trim())) j++;
+      const url = (lines[j] || '').trim();
+      if (!/^https?:\/\//.test(url) || /geo-blocked/i.test(name)) continue;
+      for (const k in kw) {
+        if (kw[k].some(w => name.toLowerCase().includes(w)) && res[k].length < 15) {
+          res[k].push({ name: name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), url });
+        }
+      }
+    }
+    out.value = JSON.stringify(res, null, 2);
+    info.textContent = `فوتبال: ${res.football.length} | فوتسال: ${res.futsal.length} | رزمی: ${res.fight.length}`;
+  } catch (e) {
+    info.textContent = 'خطا: ' + e.message;
+  }
+};
+
+document.getElementById('copy').onclick = () => {
+  out.select();
+  navigator.clipboard.writeText(out.value).then(() => info.textContent += ' ✅ کپی شد');
+};
+</script>
+</body>
+</html>
