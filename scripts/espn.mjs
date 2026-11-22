@@ -1,10 +1,47 @@
 // کلاینت ESPN (API عمومی و غیررسمی؛ بدون کلید)
-export async function espnScoreboard(sport, league, dates) {
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/scoreboard?dates=${dates}&limit=300`;
+
+async function getEvents(url) {
   const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-  if (!r.ok) throw new Error(`ESPN ${league}: HTTP ${r.status}`);
+  if (!r.ok) {
+    let body = '';
+    try { body = (await r.text()).replace(/\s+/g, ' ').slice(0, 120); } catch {}
+    throw new Error(`HTTP ${r.status}${body ? ' ' + body : ''}`);
+  }
   const j = await r.json();
   return j.events || [];
+}
+
+const toDate = s => new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)));
+const toStr = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+
+// dates: «YYYYMMDD» یا بازه‌ی «YYYYMMDD-YYYYMMDD»
+export async function espnScoreboard(sport, league, dates) {
+  const base = `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/scoreboard`;
+
+  // تلاش اول: بازه‌ی تاریخ، بدون پارامتر اضافه
+  try {
+    return await getEvents(`${base}?dates=${dates}`);
+  } catch (e) {
+    if (!dates.includes('-')) throw new Error(`ESPN ${league}: ${e.message}`);
+    console.log(`ESPN ${league}: range failed (${e.message}), trying day by day`);
+  }
+
+  // تلاش دوم: روز به روز
+  const [a, b] = dates.split('-');
+  const byId = new Map();
+  let ok = false;
+  let lastErr = '';
+  const end = toDate(b);
+  for (let d = toDate(a), i = 0; d <= end && i < 12; d = new Date(d.getTime() + 86400000), i++) {
+    try {
+      for (const e of await getEvents(`${base}?dates=${toStr(d)}`)) byId.set(String(e.id), e);
+      ok = true;
+    } catch (err) {
+      lastErr = err.message;
+    }
+  }
+  if (!ok) throw new Error(`ESPN ${league}: ${lastErr}`);
+  return [...byId.values()];
 }
 
 // استخراج فیلدهای لازم از یک رویداد
