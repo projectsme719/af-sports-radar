@@ -62,7 +62,7 @@ export const NEWS = {
 export const GEMINI = {
   enabled: true,
   // به ترتیب امتحان می‌شوند. نام‌های معتبر را از خروجی check-api بردارید.
-  models: ['gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'],
+  models: ['gemini-3.5-flash-lite', 'gemini-3.6-flash'],
   maxCallsPerDay: 60,        // سقف احتیاطی (ما معمولاً کمتر از ۳۰ مصرف می‌کنیم)
   maxChars: 220,             // حداکثر طول کپشن
   fallbackToEnglish: true    // اگر Gemini خطا داد، تیتر انگلیسی ارسال شود (false = ارسال نشود)
