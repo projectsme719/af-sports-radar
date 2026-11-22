@@ -1,22 +1,5 @@
 [
   {
-    "id": "es_401875008",
-    "title": "Juventus - Venezia",
-    "comp": "سری آ ایتالیا",
-    "type": "football",
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ],
-    "start": 1795347000000,
-    "end": 1795356000000
-  },
-  {
     "id": "es_401882804",
     "title": "Barcelona - Villarreal",
     "comp": "لالیگا اسپانیا",
