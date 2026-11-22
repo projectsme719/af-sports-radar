@@ -3,7 +3,7 @@ import {
   readJson, writeJson, safeId, isIranDomestic, loadChannels, resolveChannel,
   fmtTime, fmtDay, KABUL_OFFSET_MS, TYPE_ICON
 } from './lib.mjs';
-import { FINISHED, CANCELLED, LIVE } from './config.mjs';
+import { FINISHED, CANCELLED, LIVE, BROADCAST, DEFAULT_PROB, RECOMMEND_MIN } from './config.mjs';
 
 const TOKEN = process.env.BOT_TOKEN;
 const CHAT = process.env.CHANNEL_ID;
@@ -92,6 +92,16 @@ for (const m of merged.values()) {
   }
   if (!cands.length) continue;
 
+  // احتمال پخش: شبکه‌های محتمل‌تر اول می‌آیند و بالاترین، پیشنهاد می‌شود
+  const probs = BROADCAST[m.league] || {};
+  for (const c of cands) c.p = probs[c.ref] != null ? probs[c.ref] : DEFAULT_PROB;
+  if (m.recommend) {
+    const rc = cands.find(c => c.ref === m.recommend);
+    if (rc) rc.p = 1;                                // پیشنهاد دستی برای مسابقه‌های دستی
+  }
+  cands.sort((a, b) => b.p - a.p);                   // مرتب‌سازی پایدار است
+  const rec = cands[0] && cands[0].p >= RECOMMEND_MIN ? cands[0].name : '';
+
   const st = m.apiId ? status.matches[m.apiId] : null;
   let start = new Date(m.kickoff).getTime();
   if (st && st.date) {
@@ -102,13 +112,13 @@ for (const m of merged.values()) {
 
   const dur = Number(m.durationMin) || DEFAULT_DURATION[type];
   matches.push({
-    id: safeId(m.id), apiId: m.apiId, type, comp: m.comp || '', title: m.title, cands,
+    id: safeId(m.id), apiId: m.apiId, type, comp: m.comp || '', title: m.title, cands, rec,
     start, end: start + dur * 60000, st: st ? st.short : ''
   });
 }
 matches.sort((a, b) => a.start - b.start);
 
-// فایل کنترل زمان لینک برای مینی‌اپ
+// فایل کنترل زمان لینک برای مینی‌اپ (ترتیب شبکه‌ها همان ترتیب دکمه‌هاست)
 writeJson(
   'live.json',
   matches
@@ -135,10 +145,12 @@ if (FORCE_WEEKLY || (kabul.getUTCHours() >= WEEKLY_HOUR && state.weekly !== week
       const day = fmtDay(m.start);
       if (day !== lastDay) { block += `\n🗓 ${day}\n`; lastDay = day; }
       block += `⏰ ${fmtTime(m.start)} | ${TYPE_ICON[m.type]} ${m.title}${m.comp ? ' — ' + m.comp : ''}\n`;
+      if (m.rec) block += `⭐ شبکه‌ی پیشنهادی: ${m.rec}\n`;
       if ((cur + block).length > 3800) { chunks.push(cur); cur = ''; }
       cur += block;
     }
     cur += '\n🔔 سر ساعت هر مسابقه، پست پخش زنده همراه با دکمه‌ی شبکه‌ها ارسال می‌شود.';
+    cur += '\n📲 برای تماشا به پلیر VLC نیاز دارید (راهنما: پیام سنجاق‌شده).';
     chunks.push(cur);
 
     try {
@@ -160,14 +172,18 @@ const scoreOf = st =>
     ? `${st.hs} - ${st.as}`
     : '';
 
-// p: { head, time }  |  st: وضعیت مسابقه (ممکن است نباشد)
+// p: { head, time, rec }  |  st: وضعیت مسابقه (ممکن است نباشد)
 function liveText(p, st) {
   const sc = scoreOf(st);
   const clock = st && st.clock && LIVE.has(st.short) ? ` (${st.clock})` : '';
+  const hint = p.rec
+    ? `⭐ بیشترین احتمال پخش: ${p.rec}\nاول این شبکه را چک کنید؛ اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇`
+    : 'همه‌ی شبکه‌ها این بازی را پخش نمی‌کنند؛ یکی را انتخاب کنید و اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇';
   return (
     '🔴 پخش زنده\n\n' + p.head + `⏰ ${p.time} (به وقت کابل)\n` +
     (sc ? `📊 نتیجه: ${sc}${clock}\n` : '') +
-    '\nیکی از شبکه‌های زیر را انتخاب کنید. همه‌ی شبکه‌ها این بازی را پخش نمی‌کنند؛ اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇'
+    '\n' + hint +
+    '\n\n📲 برای تماشا به پلیر VLC نیاز دارید (راهنما: پیام سنجاق‌شده)'
   );
 }
 
@@ -188,9 +204,9 @@ for (const m of matches) {
   if (FINISHED.has(m.st) || CANCELLED.has(m.st)) continue;
   if (now < m.start - LEAD_MIN * 60000 || now > m.end) continue;
 
-  const parts = { head: head(m), time: fmtTime(m.start) };
+  const parts = { head: head(m), time: fmtTime(m.start), rec: m.rec };
   const keyboard = m.cands.map((c, i) => [{
-    text: '▶️ ' + c.name,
+    text: (m.rec && i === 0 ? '⭐ ' : '▶️ ') + c.name,
     url: `https://t.me/${BOT_USER}/${APP}?startapp=${m.id}__c${i}`
   }]);
   const st0 = m.apiId ? status.matches[m.apiId] : null;
@@ -200,7 +216,7 @@ for (const m of matches) {
     const sent = await tg('sendMessage', { chat_id: CHAT, text, reply_markup: { inline_keyboard: keyboard } });
     state.posts[m.id] = {
       message_id: sent.message_id, apiId: m.apiId, end: m.end, ended: false, tries: 0,
-      head: parts.head, time: parts.time, keyboard, lastText: text
+      head: parts.head, time: parts.time, rec: parts.rec, keyboard, lastText: text
     };
     state.lastError = '';
     console.log('posted', m.id);
