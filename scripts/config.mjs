@@ -1,28 +1,15 @@
 // ---------- شبکه‌های پیش‌فرض: همه‌ی بازی‌های فوتبال با همین شبکه‌ها پست می‌شوند ----------
 export const DEFAULT_CHANNELS = ['varzesh', 'varzishtv', 'persiana', 'irtv3', 'turkmen', 'bein1', 'bein_es'];
 
-// ---------- لیگ‌ها (شناسه‌ها در API-Football) ----------
+// ---------- لیگ‌ها (شناسه‌ی ESPN) ----------
 export const LEAGUES = [
-  { key: 'PL',  id: 39,  name: 'لیگ برتر انگلیس',    enabled: true },
-  { key: 'PD',  id: 140, name: 'لالیگا اسپانیا',      enabled: true },
-  { key: 'SA',  id: 135, name: 'سری آ ایتالیا',       enabled: true },
-  { key: 'BL1', id: 78,  name: 'بوندسلیگا آلمان',     enabled: true },
-  { key: 'FL1', id: 61,  name: 'لیگ ۱ فرانسه',        enabled: true },
-  { key: 'CL',  id: 2,   name: 'لیگ قهرمانان اروپا',  enabled: true },
-
-  // مقدماتی جام جهانی: فعلاً غیرفعال (دوره‌ی مقدماتی ۲۰۲۶ تمام شده).
-  // هنگام فعال‌سازی، فصل (season) را هم درست بگذارید.
-  { key: 'WCQ_EU', id: 32, name: 'مقدماتی جام جهانی (اروپا)',          enabled: false },
-  { key: 'WCQ_AS', id: 30, name: 'مقدماتی جام جهانی (آسیا)',           enabled: false },
-  { key: 'WCQ_SA', id: 34, name: 'مقدماتی جام جهانی (آمریکای جنوبی)',  enabled: false }
+  { slug: 'eng.1',          name: 'لیگ برتر انگلیس',   enabled: true },
+  { slug: 'esp.1',          name: 'لالیگا اسپانیا',     enabled: true },
+  { slug: 'ita.1',          name: 'سری آ ایتالیا',      enabled: true },
+  { slug: 'ger.1',          name: 'بوندسلیگا آلمان',    enabled: true },
+  { slug: 'fra.1',          name: 'لیگ ۱ فرانسه',       enabled: true },
+  { slug: 'uefa.champions', name: 'لیگ قهرمانان اروپا', enabled: true }
 ];
-
-// فصل لیگ‌های اروپایی: از ژوئیه به بعد = سال جاری، قبل از آن = سال قبل
-export const seasonFor = lg => {
-  if (lg.season) return lg.season;
-  const d = new Date();
-  return d.getUTCMonth() >= 6 ? d.getUTCFullYear() : d.getUTCFullYear() - 1;
-};
 
 // ---------- ماژول‌ها ----------
 export const FOOTBALL = { days: 8, durationMin: 130 };
@@ -35,21 +22,29 @@ export const FIGHT = {
   days: 8,
   durationMin: 240,
   channels: [],
-  useEspn: true,                                   // برنامه‌ی خودکار از ESPN (غیررسمی، بدون کلید)
+  useEspn: true,
   espnLeagues: { pfl: 'PFL', bellator: 'Bellator' }
 };
 
-// ---------- سهمیه‌ی API ----------
-export const POLL = {
-  dailyLimit: 100,
-  spare: 3,                          // ذخیره برای اجرای دستی
-  windowStartUtcMin: 10 * 60 + 30,   // ۱۵:۰۰ به وقت کابل
-  windowMinutes: 12 * 60             // تا ۰۳:۰۰ به وقت کابل
+// ---------- اخبار از Google News RSS ----------
+// q: عبارت جستجو (عملگر when:2h یعنی خبرهای ۲ ساعت اخیر)
+// locale: زبان و کشور نسخه‌ی خبر. پیش‌فرض انگلیسی است که حتماً کار می‌کند.
+const EN = { hl: 'en-US', gl: 'US', ceid: 'US:en' };
+export const NEWS = {
+  enabled: true,
+  maxPerRun: 2,      // حداکثر خبر در هر اجرا (هر ۵ دقیقه)
+  maxPerDay: 30,     // حداکثر خبر در روز (به وقت کابل)
+  topics: [
+    {
+      key: 'football', icon: '⚽', title: 'فوتبال', locale: EN,
+      q: '("Premier League" OR "La Liga" OR "Serie A" OR "Bundesliga" OR "Ligue 1" OR "Champions League") when:2h'
+    },
+    { key: 'futsal', icon: '🥅', title: 'فوتسال', locale: EN, q: 'futsal when:12h' },
+    { key: 'fight',  icon: '🥊', title: 'رزمی',   locale: EN, q: '(UFC OR Bellator OR PFL OR MMA OR boxing) when:3h' }
+  ]
 };
-export const fixtureRequests = () => LEAGUES.filter(l => l.enabled).length;
-export const pollBudget = () => POLL.dailyLimit - fixtureRequests() - POLL.spare;
 
-// ---------- وضعیت‌های مسابقه در API ----------
+// ---------- وضعیت‌های مسابقه (بعد از یکسان‌سازی در poll.mjs) ----------
 export const FINISHED = new Set(['FT', 'AET', 'PEN']);
 export const CANCELLED = new Set(['PST', 'CANC', 'ABD', 'AWD', 'WO']);
 export const LIVE = new Set(['1H', 'HT', '2H', 'ET', 'BT', 'P', 'LIVE', 'INT', 'SUSP']);
