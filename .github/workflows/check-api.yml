@@ -11,4 +11,4 @@ jobs:
           node-version: 20
       - run: node scripts/check-api.mjs
         env:
-          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
