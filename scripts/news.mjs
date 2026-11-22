@@ -1,5 +1,6 @@
 import { readJson, writeJson, KABUL_OFFSET_MS } from './lib.mjs';
-import { NEWS } from './config.mjs';
+import { NEWS, GEMINI } from './config.mjs';
+import { translateHeadlines } from './gemini.mjs';
 
 const TOKEN = process.env.BOT_TOKEN;
 const CHAT = process.env.CHANNEL_ID;
@@ -13,10 +14,12 @@ const dayKey = new Date(now + KABUL_OFFSET_MS).toISOString().slice(0, 10);
 
 const st = readJson('news-state.json', {});
 st.seen ||= {};       // guid ← زمان دیدن
-st.titles ||= {};     // عنوان نرمال‌شده ← زمان (برای حذف خبرهای تکراری از منابع مختلف)
+st.titles ||= {};     // عنوان نرمال‌شده ← زمان (حذف خبرهای تکراری از منابع مختلف)
 st.seeded ||= {};     // موضوع‌هایی که اجرای اولشان انجام شده
+st.lastError ||= '';
 if (st.day !== dayKey) { st.day = dayKey; st.countToday = 0; }
 st.countToday ||= 0;
+if (!st.gemini || st.gemini.day !== dayKey) st.gemini = { day: dayKey, calls: 0 };
 
 const decode = s => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -35,7 +38,15 @@ function parseItems(xml) {
     const source = tag('source');
     let title = tag('title');
     if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
-    items.push({ guid: tag('guid') || link, title, link, source, ts: Date.parse(tag('pubDate')) || now });
+
+    // عکس (اگر فید داشته باشد؛ گوگل نیوز معمولاً ندارد)
+    const imgM =
+      body.match(/<media:content[^>]*url="([^"]+)"/) ||
+      body.match(/<enclosure[^>]*url="([^"]+)"/) ||
+      decode(body).match(/<img[^>]+src=["']([^"']+)["']/i);
+    const image = imgM && /^https?:\/\//.test(imgM[1]) ? imgM[1] : '';
+
+    items.push({ guid: tag('guid') || link, title, link, source, image, ts: Date.parse(tag('pubDate')) || now });
   }
   return items;
 }
@@ -53,6 +64,15 @@ async function tg(method, body) {
   return j.result;
 }
 
+async function alertOnce(msg) {
+  console.log('ALERT', msg);
+  if (ADMIN && st.lastError !== msg) {
+    st.lastError = msg;
+    try { await tg('sendMessage', { chat_id: ADMIN, text: '⚠️ ' + msg }); } catch {}
+  }
+}
+
+// ---------- ۱) خواندن فیدها ----------
 const fresh = [];
 for (const topic of NEWS.topics) {
   try {
@@ -79,26 +99,56 @@ for (const topic of NEWS.topics) {
   }
 }
 
-// تازه‌ترین‌ها، با رعایت سقف اجرا و سقف روزانه
+// ---------- ۲) انتخاب تازه‌ترین‌ها با رعایت سقف‌ها ----------
 fresh.sort((a, b) => b.ts - a.ts);
 const room = Math.max(0, NEWS.maxPerDay - st.countToday);
 const toSend = fresh.slice(0, Math.min(NEWS.maxPerRun, room)).reverse();
 
-for (const n of toSend) {
-  const text =
-    `📰 ${n.topic.icon} ${n.title}\n` +
-    (n.source ? `🗞 ${n.source}\n` : '') +
-    `🔗 ${n.link}`;
-  try {
-    await tg('sendMessage', { chat_id: CHAT, text, disable_web_page_preview: true });
-    st.countToday++;
-    console.log('news posted:', n.title.slice(0, 60));
-  } catch (e) {
-    console.log('news post failed:', e.message);
-    if (ADMIN && st.lastError !== e.message) {
-      st.lastError = e.message;
-      try { await tg('sendMessage', { chat_id: ADMIN, text: '⚠️ news: ' + e.message }); } catch {}
+// ---------- ۳) ترجمه‌ی همه‌ی کپشن‌ها با «یک» درخواست Gemini ----------
+let captions = [];
+if (toSend.length && GEMINI.enabled) {
+  if (!process.env.GEMINI_API_KEY) {
+    await alertOnce('gemini: GEMINI_API_KEY is not set');
+  } else if (st.gemini.calls >= GEMINI.maxCallsPerDay) {
+    await alertOnce('gemini: daily call cap reached');
+  } else {
+    st.gemini.calls++;
+    try {
+      const out = await translateHeadlines(toSend.map(n => ({ topic: n.topic.title, headline: n.title })), GEMINI);
+      captions = out.texts;
+      console.log('gemini ok via', out.model);
+    } catch (e) {
+      await alertOnce('gemini: ' + e.message);
     }
+  }
+}
+
+// ---------- ۴) ارسال (بدون لینک؛ با عکس اگر باشد) ----------
+for (let i = 0; i < toSend.length; i++) {
+  const n = toSend[i];
+  let caption = captions[i] ? String(captions[i]).trim() : '';
+  if (!caption) {
+    if (!GEMINI.fallbackToEnglish) continue;
+    caption = n.title;
+  }
+  caption = caption.slice(0, 700);
+  const text = `${n.topic.icon} ${caption}` + (n.source ? `\n\n🗞 ${n.source}` : '');
+  const img = n.image || n.topic.fallbackImage || '';
+
+  try {
+    if (img) {
+      try {
+        await tg('sendPhoto', { chat_id: CHAT, photo: img, caption: text.slice(0, 1000) });
+      } catch {
+        await tg('sendMessage', { chat_id: CHAT, text });     // اگر عکس نامعتبر بود، فقط متن
+      }
+    } else {
+      await tg('sendMessage', { chat_id: CHAT, text });
+    }
+    st.countToday++;
+    console.log('news posted:', caption.slice(0, 60));
+  } catch (e) {
+    await alertOnce('news post: ' + e.message);
   }
 }
 
