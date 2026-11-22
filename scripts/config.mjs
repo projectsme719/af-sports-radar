@@ -11,6 +11,21 @@ export const LEAGUES = [
   { slug: 'uefa.champions', name: 'لیگ قهرمانان اروپا', enabled: true }
 ];
 
+// ---------- احتمال تقریبی پخش هر لیگ از هر شبکه (۰ تا ۱) ----------
+// ⚠️ تخمین است، نه اندازه‌گیری. با تجربه‌ی خودتان تنظیم کنید.
+// شبکه‌ای که برای یک لیگ بالاترین عدد را داشته باشد و عددش ≥ RECOMMEND_MIN باشد،
+// با ⭐ اول لیست می‌آید و در کپشن «شبکه‌ی پیشنهادی» اعلام می‌شود.
+export const BROADCAST = {
+  'eng.1':          { varzesh: 0.60, varzishtv: 0.25, persiana: 0.25 },
+  'esp.1':          { varzesh: 0.55, varzishtv: 0.25, persiana: 0.25 },
+  'ita.1':          { varzesh: 0.55, varzishtv: 0.25, persiana: 0.25 },
+  'ger.1':          { varzesh: 0.50, varzishtv: 0.25, persiana: 0.25 },
+  'fra.1':          { varzesh: 0.30, varzishtv: 0.25, persiana: 0.25 },
+  'uefa.champions': { varzesh: 0.70, varzishtv: 0.25, persiana: 0.25, irtv3: 0.15 }
+};
+export const DEFAULT_PROB = 0.10;     // شبکه‌هایی که در جدول بالا نیستند
+export const RECOMMEND_MIN = 0.50;    // حداقل احتمال برای پیشنهاد
+
 // ---------- ماژول‌ها ----------
 export const FOOTBALL = { days: 8, durationMin: 130 };
 
@@ -27,8 +42,7 @@ export const FIGHT = {
 };
 
 // ---------- اخبار از Google News RSS ----------
-// q: عبارت جستجو (عملگر when:2h یعنی خبرهای ۲ ساعت اخیر)
-// locale: زبان و کشور نسخه‌ی خبر. پیش‌فرض انگلیسی است که حتماً کار می‌کند.
+// fallbackImage: آدرس یک عکس ثابت (https) برای وقتی که خبر عکس ندارد؛ خالی = بدون عکس
 const EN = { hl: 'en-US', gl: 'US', ceid: 'US:en' };
 export const NEWS = {
   enabled: true,
@@ -36,11 +50,39 @@ export const NEWS = {
   maxPerDay: 30,     // حداکثر خبر در روز (به وقت کابل)
   topics: [
     {
-      key: 'football', icon: '⚽', title: 'فوتبال', locale: EN,
+      key: 'football', icon: '⚽', title: 'فوتبال', locale: EN, fallbackImage: '',
       q: '("Premier League" OR "La Liga" OR "Serie A" OR "Bundesliga" OR "Ligue 1" OR "Champions League") when:2h'
     },
-    { key: 'futsal', icon: '🥅', title: 'فوتسال', locale: EN, q: 'futsal when:12h' },
-    { key: 'fight',  icon: '🥊', title: 'رزمی',   locale: EN, q: '(UFC OR Bellator OR PFL OR MMA OR boxing) when:3h' }
+    { key: 'futsal', icon: '🥅', title: 'فوتسال', locale: EN, fallbackImage: '', q: 'futsal when:12h' },
+    { key: 'fight',  icon: '🥊', title: 'رزمی',   locale: EN, fallbackImage: '', q: '(UFC OR Bellator OR PFL OR MMA OR boxing) when:3h' }
+  ]
+};
+
+// ---------- ترجمه‌ی کپشن اخبار با Gemini ----------
+export const GEMINI = {
+  enabled: true,
+  // به ترتیب امتحان می‌شوند. نام‌های معتبر را از خروجی check-api بردارید.
+  models: ['gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'],
+  maxCallsPerDay: 60,        // سقف احتیاطی (ما معمولاً کمتر از ۳۰ مصرف می‌کنیم)
+  maxChars: 220,             // حداکثر طول کپشن
+  fallbackToEnglish: true    // اگر Gemini خطا داد، تیتر انگلیسی ارسال شود (false = ارسال نشود)
+};
+
+// ---------- پیام راهنمای کاربران (با scripts/guide.mjs سنجاق می‌شود) ----------
+export const GUIDE = {
+  text:
+    '📲 راهنمای تماشای مسابقات\n\n' +
+    'برای دیدن بازی‌ها فقط به پلیر VLC نیاز دارید؛ کاملاً رایگان است.\n\n' +
+    '1️⃣ VLC را از یکی از دکمه‌های زیر نصب کنید.\n' +
+    '2️⃣ سر ساعت هر مسابقه، یک پست «🔴 پخش زنده» در کانال می‌آید.\n' +
+    '3️⃣ روی دکمه‌ی یکی از شبکه‌ها بزنید و در صفحه‌ی باز شده «باز کردن در VLC» را انتخاب کنید.\n\n' +
+    '⭐ همه‌ی شبکه‌ها هر بازی را پخش نمی‌کنند. اول شبکه‌ی ستاره‌دار (بیشترین احتمال پخش) را امتحان کنید؛ ' +
+    'اگر بازی را نداشت، سراغ شبکه‌ی بعدی بروید.\n\n' +
+    'ℹ️ اگر تصویر نیامد، دوباره امتحان کنید یا شبکه‌ی دیگری را انتخاب کنید؛ ممکن است سرور آن شبکه مشغول باشد.',
+  buttons: [
+    [{ text: '📱 VLC برای اندروید', url: 'https://play.google.com/store/apps/details?id=org.videolan.vlc' }],
+    [{ text: '🍎 VLC برای آیفون', url: 'https://apps.apple.com/app/vlc-for-mobile/id650377962' }],
+    [{ text: '💻 VLC برای کامپیوتر', url: 'https://www.videolan.org/vlc/' }]
   ]
 };
 
