@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      force_weekly:
+        description: 'Send weekly list now'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -16,11 +21,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Poll match status (peak window only)
+      - name: Poll live scores
         run: node scripts/poll.mjs || true
-        env:
-          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
-      - name: Post / edit messages
+      - name: Post / edit match messages
         run: node scripts/post.mjs
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
@@ -28,8 +31,15 @@ jobs:
           CHANNEL_ID: '-1004402889429'
           BOT_USERNAME: 'Intl_AhmadSharaBot'
           APP_SHORT_NAME: 'tv'
+          FORCE_WEEKLY: ${{ github.event.inputs.force_weekly }}
+      - name: Post news
+        run: node scripts/news.mjs || true
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_ID: ${{ secrets.ADMIN_ID }}
+          CHANNEL_ID: '-1004402889429'
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add state.json live.json status.json quota.json
+          git add -A
           git diff --staged --quiet || (git commit -m "state" && git pull --rebase && git push)
