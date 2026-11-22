@@ -10,6 +10,7 @@ const CHAT = process.env.CHANNEL_ID;
 const BOT_USER = (process.env.BOT_USERNAME || '').replace(/^@/, '');
 const APP = process.env.APP_SHORT_NAME;
 const ADMIN = process.env.ADMIN_ID;
+const FORCE_WEEKLY = process.env.FORCE_WEEKLY === 'true';
 
 if (!TOKEN || !CHAT || !BOT_USER || !APP) {
   console.error('Missing env: BOT_TOKEN / CHANNEL_ID / BOT_USERNAME / APP_SHORT_NAME');
@@ -56,7 +57,7 @@ async function report(context, e) {
   if (state.lastError !== msg) { state.lastError = msg; await notifyAdmin(msg); }
 }
 
-// ---------- خطاهای API (poll و fixtures) به ادمین ----------
+// ---------- خطاهای منابع داده (poll و fixtures) به ادمین ----------
 const status = readJson('status.json', {});
 status.matches ||= {};
 const fx = readJson('data/fixtures-status.json', {});
@@ -89,13 +90,13 @@ for (const m of merged.values()) {
     seen.add(ch.key);
     cands.push({ ref, name: ch.name });
   }
-  if (!cands.length) continue;                      // شبکه‌ای تعیین نشده (مثلاً فوتسال/رزمی تا وقتی ست نشود)
+  if (!cands.length) continue;
 
   const st = m.apiId ? status.matches[m.apiId] : null;
   let start = new Date(m.kickoff).getTime();
   if (st && st.date) {
     const s2 = new Date(st.date).getTime();
-    if (Number.isFinite(s2)) start = s2;            // ساعت به‌روز از API
+    if (Number.isFinite(s2)) start = s2;
   }
   if (!Number.isFinite(start)) continue;
 
@@ -123,7 +124,7 @@ const kabul = new Date(now + KABUL_OFFSET_MS);
 const sinceSat = (kabul.getUTCDay() + 1) % 7;
 const weekKey = new Date(kabul.getTime() - sinceSat * 86400000).toISOString().slice(0, 10);
 
-if (kabul.getUTCHours() >= WEEKLY_HOUR && state.weekly !== weekKey) {
+if (FORCE_WEEKLY || (kabul.getUTCHours() >= WEEKLY_HOUR && state.weekly !== weekKey)) {
   const upcoming = matches.filter(m => m.start > now && m.start < now + 7 * 86400000 && !CANCELLED.has(m.st));
   if (upcoming.length) {
     const chunks = [];
@@ -151,37 +152,55 @@ if (kabul.getUTCHours() >= WEEKLY_HOUR && state.weekly !== weekKey) {
   }
 }
 
-// ---------- ۲) پست پخش زنده سر ساعت ----------
+// ---------- قالب متن پست‌ها ----------
 const head = m => (m.comp ? `🏆 ${m.comp}\n` : '') + `${TYPE_ICON[m.type]} ${m.title}\n`;
 
-const liveText = m =>
-  '🔴 پخش زنده\n\n' + head(m) + `⏰ ${fmtTime(m.start)} (به وقت کابل)\n\n` +
-  'یکی از شبکه‌های زیر را انتخاب کنید. همه‌ی شبکه‌ها این بازی را پخش نمی‌کنند؛ اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇';
+const scoreOf = st =>
+  st && st.hs != null && st.as != null && (LIVE.has(st.short) || FINISHED.has(st.short))
+    ? `${st.hs} - ${st.as}`
+    : '';
 
-const endedText = m =>
-  '⏹ مسابقه تمام شد\n\n' + head(m) + '\nپخش این مسابقه به پایان رسید. منتظر مسابقه‌ی بعدی باشید.';
+// p: { head, time }  |  st: وضعیت مسابقه (ممکن است نباشد)
+function liveText(p, st) {
+  const sc = scoreOf(st);
+  const clock = st && st.clock && LIVE.has(st.short) ? ` (${st.clock})` : '';
+  return (
+    '🔴 پخش زنده\n\n' + p.head + `⏰ ${p.time} (به وقت کابل)\n` +
+    (sc ? `📊 نتیجه: ${sc}${clock}\n` : '') +
+    '\nیکی از شبکه‌های زیر را انتخاب کنید. همه‌ی شبکه‌ها این بازی را پخش نمی‌کنند؛ اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇'
+  );
+}
 
-const cancelledText = m =>
-  '⚠️ مسابقه لغو یا به تعویق افتاد\n\n' + head(m) + '\nپخشی برای این مسابقه انجام نمی‌شود.';
+function endedText(p, st) {
+  const sc = scoreOf(st);
+  return (
+    '⏹ مسابقه تمام شد\n\n' + p.head +
+    (sc ? `🏁 نتیجه‌ی نهایی: ${sc}\n` : '') +
+    '\nپخش این مسابقه به پایان رسید. منتظر مسابقه‌ی بعدی باشید.'
+  );
+}
 
+const cancelledText = p => '⚠️ مسابقه لغو یا به تعویق افتاد\n\n' + p.head + '\nپخشی برای این مسابقه انجام نمی‌شود.';
+
+// ---------- ۲) پست پخش زنده سر ساعت ----------
 for (const m of matches) {
   if (state.posts[m.id]) continue;
   if (FINISHED.has(m.st) || CANCELLED.has(m.st)) continue;
   if (now < m.start - LEAD_MIN * 60000 || now > m.end) continue;
+
+  const parts = { head: head(m), time: fmtTime(m.start) };
+  const keyboard = m.cands.map((c, i) => [{
+    text: '▶️ ' + c.name,
+    url: `https://t.me/${BOT_USER}/${APP}?startapp=${m.id}__c${i}`
+  }]);
+  const st0 = m.apiId ? status.matches[m.apiId] : null;
+  const text = liveText(parts, st0);
+
   try {
-    const sent = await tg('sendMessage', {
-      chat_id: CHAT,
-      text: liveText(m),
-      reply_markup: {
-        inline_keyboard: m.cands.map((c, i) => [{
-          text: '▶️ ' + c.name,
-          url: `https://t.me/${BOT_USER}/${APP}?startapp=${m.id}__c${i}`
-        }])
-      }
-    });
+    const sent = await tg('sendMessage', { chat_id: CHAT, text, reply_markup: { inline_keyboard: keyboard } });
     state.posts[m.id] = {
       message_id: sent.message_id, apiId: m.apiId, end: m.end, ended: false, tries: 0,
-      endedText: endedText(m), cancelledText: cancelledText(m)
+      head: parts.head, time: parts.time, keyboard, lastText: text
     };
     state.lastError = '';
     console.log('posted', m.id);
@@ -190,7 +209,27 @@ for (const m of matches) {
   }
 }
 
-// ---------- ۳) ویرایش پست بعد از پایان مسابقه ----------
+// ---------- ۳) به‌روزرسانی نتیجه‌ی زنده در پست‌های در جریان ----------
+for (const [id, p] of Object.entries(state.posts)) {
+  if (p.ended || !p.apiId) continue;
+  const st = status.matches[p.apiId];
+  if (!st || !LIVE.has(st.short)) continue;
+
+  const text = liveText(p, st);
+  if (text === p.lastText) continue;
+  try {
+    await tg('editMessageText', {
+      chat_id: CHAT, message_id: p.message_id, text,
+      reply_markup: { inline_keyboard: p.keyboard }       // بدون این، دکمه‌ها حذف می‌شوند
+    });
+    p.lastText = text;
+  } catch (e) {
+    if (/message is not modified/i.test(e.desc || '')) p.lastText = text;
+    else if (!/message to edit not found/i.test(e.desc || '')) await report('live update ' + id, e);
+  }
+}
+
+// ---------- ۴) ویرایش پست بعد از پایان مسابقه ----------
 for (const [id, p] of Object.entries(state.posts)) {
   if (p.ended) continue;
   const st = p.apiId ? status.matches[p.apiId] : null;
@@ -199,13 +238,13 @@ for (const [id, p] of Object.entries(state.posts)) {
   const live = st && LIVE.has(st.short);
 
   if (!(now >= p.end || finished || cancelled)) continue;
-  if (live && !finished && !cancelled && now < p.end + MAX_OVERRUN_MIN * 60000) continue;  // هنوز در جریان است
+  if (live && !finished && !cancelled && now < p.end + MAX_OVERRUN_MIN * 60000) continue;
 
   try {
     await tg('editMessageText', {
       chat_id: CHAT,
       message_id: p.message_id,
-      text: cancelled ? p.cancelledText : p.endedText,
+      text: cancelled ? cancelledText(p) : endedText(p, st),
       reply_markup: { inline_keyboard: [] }
     });
     p.ended = true;
