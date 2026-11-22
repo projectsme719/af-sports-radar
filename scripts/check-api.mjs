@@ -1,18 +1,33 @@
-import { apiGet } from './apifootball.mjs';
-import { LEAGUES, seasonFor } from './config.mjs';
+import { espnScoreboard, parseEvent } from './espn.mjs';
+import { LEAGUES, NEWS } from './config.mjs';
 
-try {
-  const s = await apiGet('status');
-  console.log('STATUS:', JSON.stringify(s.response));
-} catch (e) {
-  console.log('status failed:', e.message);
+const ymd = ms => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
+
+// ۱) ESPN
+for (const lg of LEAGUES.filter(l => l.enabled)) {
+  try {
+    const events = await espnScoreboard('soccer', lg.slug, `${ymd(Date.now())}-${ymd(Date.now() + 7 * 86400000)}`);
+    console.log(`ESPN ${lg.slug}: OK, ${events.length} events`);
+    for (const e of events.slice(0, 2)) {
+      const p = parseEvent(e);
+      console.log('   ', p.date, '|', p.homeName, '-', p.awayName, '|', p.state, p.homeScore, p.awayScore);
+    }
+  } catch (e) {
+    console.log(`ESPN ${lg.slug}: FAILED -`, e.message);
+  }
 }
 
-const lg = LEAGUES[0];
-try {
-  const r = await apiGet('fixtures', { league: lg.id, season: seasonFor(lg), next: 3 });
-  console.log(`OK: league=${lg.id} season=${seasonFor(lg)} → ${r.response.length} upcoming; remaining=${r.remaining}`);
-  for (const f of r.response) console.log(f.fixture.date, '|', f.teams.home.name, '-', f.teams.away.name);
-} catch (e) {
-  console.log(`FAILED: league=${lg.id} season=${seasonFor(lg)} →`, e.message);
+// ۲) Google News RSS
+for (const t of NEWS.topics) {
+  try {
+    const { hl, gl, ceid } = t.locale;
+    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(t.q)}&hl=${hl}&gl=${gl}&ceid=${encodeURIComponent(ceid)}`;
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    const xml = await r.text();
+    const count = (xml.match(/<item>/g) || []).length;
+    const first = (xml.match(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+    console.log(`NEWS ${t.key}: HTTP ${r.status}, ${count} items. First: ${first.slice(0, 90)}`);
+  } catch (e) {
+    console.log(`NEWS ${t.key}: FAILED -`, e.message);
+  }
 }
