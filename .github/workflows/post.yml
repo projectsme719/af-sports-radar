@@ -38,6 +38,7 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           ADMIN_ID: ${{ secrets.ADMIN_ID }}
           CHANNEL_ID: '-1004402889429'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
