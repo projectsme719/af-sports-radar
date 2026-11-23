@@ -1,6 +1,25 @@
 // ---------- شبکه‌های پیش‌فرض: همه‌ی بازی‌های فوتبال با همین شبکه‌ها پست می‌شوند ----------
 export const DEFAULT_CHANNELS = ['varzesh', 'varzishtv', 'persiana', 'irtv3', 'turkmen', 'bein1', 'bein_es'];
 
+// ---------- شبکه‌های ثابت با گزارش فارسی: همیشه در پست‌ها هستند ----------
+// برای رزمی عمداً خالی است (نمی‌دانیم این شبکه‌ها رویدادهای رزمی را پخش می‌کنند یا نه).
+export const ALWAYS_CHANNELS = {
+  football: ['varzesh', 'irtv3'],
+  futsal:   ['varzesh', 'irtv3'],
+  fight:    []
+};
+
+// ---------- شبکه‌های اختصاصی هر لیگ (کلید کانال از channels.json یا ~کلمه) ----------
+// اینجا فقط شبکه‌هایی بگذارید که مجاز به بازپخششان هستید.
+export const LEAGUE_CHANNELS = {
+  'eng.1': [],
+  'esp.1': [],
+  'ita.1': [],
+  'ger.1': [],
+  'fra.1': [],
+  'uefa.champions': []
+};
+
 // ---------- لیگ‌ها (شناسه‌ی ESPN) ----------
 export const LEAGUES = [
   { slug: 'eng.1',          name: 'لیگ برتر انگلیس',   enabled: true },
