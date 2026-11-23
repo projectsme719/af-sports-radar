@@ -3,7 +3,9 @@ import {
   readJson, writeJson, safeId, isIranDomestic, loadChannels, resolveChannel,
   fmtTime, fmtDay, KABUL_OFFSET_MS, TYPE_ICON
 } from './lib.mjs';
-import { FINISHED, CANCELLED, LIVE, BROADCAST, DEFAULT_PROB, RECOMMEND_MIN } from './config.mjs';
+import {
+  FINISHED, CANCELLED, LIVE, BROADCAST, DEFAULT_PROB, RECOMMEND_MIN, ALWAYS_CHANNELS
+} from './config.mjs';
 
 const TOKEN = process.env.BOT_TOKEN;
 const CHAT = process.env.CHANNEL_ID;
@@ -81,14 +83,18 @@ for (const m of merged.values()) {
   const type = TYPES.includes(m.type) ? m.type : 'football';
   if (!m.allowIran && isIranDomestic(m)) continue;
 
-  const refs = Array.isArray(m.channels) ? m.channels : (m.channel ? [m.channel] : []);
+  // شبکه‌های خود مسابقه + شبکه‌های ثابتِ ایرانی (با گزارش فارسی)
+  const always = ALWAYS_CHANNELS[type] || [];
+  const own = Array.isArray(m.channels) ? m.channels : (m.channel ? [m.channel] : []);
+  const refs = [...own, ...always];
+
   const cands = [];
   const seen = new Set();
   for (const ref of refs) {
     const ch = resolveChannel(ref, channels);
     if (!ch || seen.has(ch.key)) continue;
     seen.add(ch.key);
-    cands.push({ ref, name: ch.name });
+    cands.push({ ref, name: ch.name, fa: always.includes(ref) });
   }
   if (!cands.length) continue;
 
@@ -101,6 +107,7 @@ for (const m of merged.values()) {
   }
   cands.sort((a, b) => b.p - a.p);                   // مرتب‌سازی پایدار است
   const rec = cands[0] && cands[0].p >= RECOMMEND_MIN ? cands[0].name : '';
+  const fa = cands.some(c => c.fa);
 
   const st = m.apiId ? status.matches[m.apiId] : null;
   let start = new Date(m.kickoff).getTime();
@@ -112,7 +119,7 @@ for (const m of merged.values()) {
 
   const dur = Number(m.durationMin) || DEFAULT_DURATION[type];
   matches.push({
-    id: safeId(m.id), apiId: m.apiId, type, comp: m.comp || '', title: m.title, cands, rec,
+    id: safeId(m.id), apiId: m.apiId, type, comp: m.comp || '', title: m.title, cands, rec, fa,
     start, end: start + dur * 60000, st: st ? st.short : ''
   });
 }
@@ -172,17 +179,20 @@ const scoreOf = st =>
     ? `${st.hs} - ${st.as}`
     : '';
 
-// p: { head, time, rec }  |  st: وضعیت مسابقه (ممکن است نباشد)
+// p: { head, time, rec, fa }  |  st: وضعیت مسابقه (ممکن است نباشد)
 function liveText(p, st) {
   const sc = scoreOf(st);
   const clock = st && st.clock && LIVE.has(st.short) ? ` (${st.clock})` : '';
   const hint = p.rec
     ? `⭐ بیشترین احتمال پخش: ${p.rec}\nاول این شبکه را چک کنید؛ اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇`
     : 'همه‌ی شبکه‌ها این بازی را پخش نمی‌کنند؛ یکی را انتخاب کنید و اگر بازی را نداشت، شبکه‌ی بعدی را امتحان کنید 👇';
+  const faLine = p.fa
+    ? '\n🎙 شبکه‌های ایرانی (دکمه‌های 🎙): اگر این بازی را پخش کنند، با گزارش فارسی است.'
+    : '';
   return (
     '🔴 پخش زنده\n\n' + p.head + `⏰ ${p.time} (به وقت کابل)\n` +
     (sc ? `📊 نتیجه: ${sc}${clock}\n` : '') +
-    '\n' + hint +
+    '\n' + hint + faLine +
     '\n\n📲 برای تماشا به پلیر VLC نیاز دارید (راهنما: پیام سنجاق‌شده)'
   );
 }
@@ -204,9 +214,9 @@ for (const m of matches) {
   if (FINISHED.has(m.st) || CANCELLED.has(m.st)) continue;
   if (now < m.start - LEAD_MIN * 60000 || now > m.end) continue;
 
-  const parts = { head: head(m), time: fmtTime(m.start), rec: m.rec };
+  const parts = { head: head(m), time: fmtTime(m.start), rec: m.rec, fa: m.fa };
   const keyboard = m.cands.map((c, i) => [{
-    text: (m.rec && i === 0 ? '⭐ ' : '▶️ ') + c.name,
+    text: (m.rec && i === 0 ? '⭐ ' : (c.fa ? '🎙 ' : '▶️ ')) + c.name,
     url: `https://t.me/${BOT_USER}/${APP}?startapp=${m.id}__c${i}`
   }]);
   const st0 = m.apiId ? status.matches[m.apiId] : null;
@@ -216,7 +226,7 @@ for (const m of matches) {
     const sent = await tg('sendMessage', { chat_id: CHAT, text, reply_markup: { inline_keyboard: keyboard } });
     state.posts[m.id] = {
       message_id: sent.message_id, apiId: m.apiId, end: m.end, ended: false, tries: 0,
-      head: parts.head, time: parts.time, rec: parts.rec, keyboard, lastText: text
+      head: parts.head, time: parts.time, rec: parts.rec, fa: parts.fa, keyboard, lastText: text
     };
     state.lastError = '';
     console.log('posted', m.id);
