@@ -30,7 +30,7 @@ jobs:
           ADMIN_ID: ${{ secrets.ADMIN_ID }}
           CHANNEL_ID: '-1004402889429'
           BOT_USERNAME: 'Intl_AhmadSharaBot'
-          APP_SHORT_NAME: 'tv'
+          APP_SHORT_NAME: 'IPtv_Streaming'
           FORCE_WEEKLY: ${{ github.event.inputs.force_weekly }}
       - name: Post news
         run: node scripts/news.mjs || true
