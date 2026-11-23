@@ -1,43 +1,5 @@
 [
   {
-    "id": "es_401879234",
-    "apiId": "401879234",
-    "league": "eng.1",
-    "type": "football",
-    "comp": "لیگ برتر انگلیس",
-    "title": "Hull - Brighton",
-    "kickoff": "2026-11-22T14:00Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401878755",
-    "apiId": "401878755",
-    "league": "eng.1",
-    "type": "football",
-    "comp": "لیگ برتر انگلیس",
-    "title": "Liverpool - Man Utd",
-    "kickoff": "2026-11-22T16:30Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
     "id": "es_401879237",
     "apiId": "401879237",
     "league": "eng.1",
@@ -247,70 +209,13 @@
     ]
   },
   {
-    "id": "es_401882804",
-    "apiId": "401882804",
-    "league": "esp.1",
+    "id": "es_401879221",
+    "apiId": "401879221",
+    "league": "eng.1",
     "type": "football",
-    "comp": "لالیگا اسپانیا",
-    "title": "Barcelona - Villarreal",
-    "kickoff": "2026-11-22T13:00Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401882800",
-    "apiId": "401882800",
-    "league": "esp.1",
-    "type": "football",
-    "comp": "لالیگا اسپانیا",
-    "title": "Racing - Real Sociedad",
-    "kickoff": "2026-11-22T15:15Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401882801",
-    "apiId": "401882801",
-    "league": "esp.1",
-    "type": "football",
-    "comp": "لالیگا اسپانیا",
-    "title": "Osasuna - Málaga",
-    "kickoff": "2026-11-22T17:30Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401882803",
-    "apiId": "401882803",
-    "league": "esp.1",
-    "type": "football",
-    "comp": "لالیگا اسپانیا",
-    "title": "Getafe - Atlético",
-    "kickoff": "2026-11-22T20:00Z",
+    "comp": "لیگ برتر انگلیس",
+    "title": "Coventry - Ipswich",
+    "kickoff": "2026-12-01T20:00Z",
     "durationMin": 130,
     "channels": [
       "varzesh",
@@ -532,101 +437,6 @@
     ]
   },
   {
-    "id": "es_401875008",
-    "apiId": "401875008",
-    "league": "ita.1",
-    "type": "football",
-    "comp": "سری آ ایتالیا",
-    "title": "Juventus - Venezia",
-    "kickoff": "2026-11-22T11:30Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401875047",
-    "apiId": "401875047",
-    "league": "ita.1",
-    "type": "football",
-    "comp": "سری آ ایتالیا",
-    "title": "Bologna - Udinese",
-    "kickoff": "2026-11-22T14:00Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401874960",
-    "apiId": "401874960",
-    "league": "ita.1",
-    "type": "football",
-    "comp": "سری آ ایتالیا",
-    "title": "Sassuolo - Genoa",
-    "kickoff": "2026-11-22T14:00Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401874989",
-    "apiId": "401874989",
-    "league": "ita.1",
-    "type": "football",
-    "comp": "سری آ ایتالیا",
-    "title": "Milan - Frosinone",
-    "kickoff": "2026-11-22T17:00Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401875001",
-    "apiId": "401875001",
-    "league": "ita.1",
-    "type": "football",
-    "comp": "سری آ ایتالیا",
-    "title": "Atalanta - Inter Milan",
-    "kickoff": "2026-11-22T19:45Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
     "id": "es_401875009",
     "apiId": "401875009",
     "league": "ita.1",
@@ -836,44 +646,6 @@
     ]
   },
   {
-    "id": "es_401884733",
-    "apiId": "401884733",
-    "league": "ger.1",
-    "type": "football",
-    "comp": "بوندسلیگا آلمان",
-    "title": "Augsburg - Mainz",
-    "kickoff": "2026-11-22T14:30Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401884730",
-    "apiId": "401884730",
-    "league": "ger.1",
-    "type": "football",
-    "comp": "بوندسلیگا آلمان",
-    "title": "Bremen - Hamburg",
-    "kickoff": "2026-11-22T16:30Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
     "id": "es_401884720",
     "apiId": "401884720",
     "league": "ger.1",
@@ -1033,63 +805,6 @@
     "comp": "بوندسلیگا آلمان",
     "title": "Dortmund - Leverkusen",
     "kickoff": "2026-11-29T18:30Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401876397",
-    "apiId": "401876397",
-    "league": "fra.1",
-    "type": "football",
-    "comp": "لیگ ۱ فرانسه",
-    "title": "Paris FC - Angers",
-    "kickoff": "2026-11-22T14:00Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401876401",
-    "apiId": "401876401",
-    "league": "fra.1",
-    "type": "football",
-    "comp": "لیگ ۱ فرانسه",
-    "title": "Lorient - Rennes",
-    "kickoff": "2026-11-22T16:15Z",
-    "durationMin": 130,
-    "channels": [
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401876400",
-    "apiId": "401876400",
-    "league": "fra.1",
-    "type": "football",
-    "comp": "لیگ ۱ فرانسه",
-    "title": "Marseille - Le Mans",
-    "kickoff": "2026-11-22T19:45Z",
     "durationMin": 130,
     "channels": [
       "varzesh",
