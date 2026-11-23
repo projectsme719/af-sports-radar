@@ -1,5 +1,5 @@
 import { espnScoreboard, parseEvent } from '../espn.mjs';
-import { LEAGUES, FOOTBALL, DEFAULT_CHANNELS } from '../config.mjs';
+import { LEAGUES, FOOTBALL, DEFAULT_CHANNELS, LEAGUE_CHANNELS } from '../config.mjs';
 
 const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
 
@@ -12,6 +12,8 @@ export default async function run() {
   let firstError = '';
 
   for (const lg of LEAGUES.filter(l => l.enabled)) {
+    // شبکه‌های اختصاصی لیگ اول، بعد شبکه‌های پیش‌فرض
+    const channels = [...(LEAGUE_CHANNELS[lg.slug] || []), ...DEFAULT_CHANNELS];
     try {
       const events = await espnScoreboard('soccer', lg.slug, range);
       for (const e of events) {
@@ -27,7 +29,7 @@ export default async function run() {
           title: `${p.homeName} - ${p.awayName}`,
           kickoff: p.date,
           durationMin: FOOTBALL.durationMin,
-          channels: DEFAULT_CHANNELS
+          channels
         });
       }
       ok = true;
