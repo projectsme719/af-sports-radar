@@ -225,6 +225,26 @@ for (const m of matches) {
   }
 }
 
+// ---------- اصلاح لینک دکمه‌ها در پست‌های قبلی (اگر نام مینی‌اپ عوض شده باشد) ----------
+const fixUrl = kb => kb.map(row => row.map(b =>
+  b.url ? { ...b, url: b.url.replace(/^https:\/\/t\.me\/[^/]+\/[^?]+/, `https://t.me/${BOT_USER}/${APP}`) } : b
+));
+
+for (const [id, p] of Object.entries(state.posts)) {
+  if (p.ended || !p.keyboard) continue;
+  const fixed = fixUrl(p.keyboard);
+  if (JSON.stringify(fixed) === JSON.stringify(p.keyboard)) continue;
+  try {
+    await tg('editMessageReplyMarkup', {
+      chat_id: CHAT, message_id: p.message_id, reply_markup: { inline_keyboard: fixed }
+    });
+    p.keyboard = fixed;
+  } catch (e) {
+    if (/not modified|not found/i.test(e.desc || '')) p.keyboard = fixed;
+    else await report('fix keyboard ' + id, e);
+  }
+}
+
 // ---------- ۳) به‌روزرسانی نتیجه‌ی زنده در پست‌های در جریان ----------
 for (const [id, p] of Object.entries(state.posts)) {
   if (p.ended || !p.apiId) continue;
