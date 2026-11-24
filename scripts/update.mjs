@@ -6,30 +6,21 @@ const MAX_PER_CAT = 12;
 const CATS = {
   football: { title: '⚽ فوتبال', keywords: ['football', 'soccer', 'futbol', 'fútbol', 'calcio'] },
   futsal:   { title: '🏟 فوتسال', keywords: ['futsal'] },
-  fight:    { title: '🥊 رزمی',   keywords: ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo', 'ufc', 'pfl', 'bellator'] }
+  fight:    { title: '🥊 رزمی',   keywords: ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo', 'ufc', 'pfl', 'bellator'] },
+  // شبکه‌هایی که نامشان به لیگ‌ها می‌خورد (برای افزودن خودکار به پست همان لیگ)
+  leagues:  { title: '🏆 لیگ‌ها', keywords: ['premier league', 'laliga', 'la liga', 'serie a', 'bundesliga', 'ligue 1', 'champions league'] }
 };
 
+// کانال‌های ثابت: تست نمی‌شوند، چون سرور GitHub در آمریکاست
+// و استریم‌های ایرانی را اشتباهاً «مرده» تشخیص می‌دهد
 const PINNED = [
-  // --- شبکه‌های ایرانی و قبلی ---
   { key: 'varzesh',   name: 'IRIB Varzesh (ایران)', url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8' },
   { key: 'varzishtv', name: 'Varzish TV', url: 'https://af.ayas.ir/hls2/varzeshtv.m3u8' },
   { key: 'persiana',  name: 'Persian Sport', url: 'http://cp11.adabmedia.com/hls2/persiana.m3u8' },
   { key: 'irtv3',     name: 'IRTV 3 (صدا و سیما)', url: 'https://ncdn.telewebion.ir/tv3/live/playlist.m3u8' },
   { key: 'turkmen',   name: 'Türkmen Sporty', url: 'https://alpha.tv.online.tm/hls/ch004.m3u8' },
   { key: 'bein1',     name: 'beIN Sports 1 (Xtra)', url: 'https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8' },
-  { key: 'bein_es',   name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' },
-  
-  // --- کانال‌های جدید لیگ‌ها ---
-  { key: 'sky_sports_football', name: 'Sky Sports Football', url: 'http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8' },
-  { key: 'tnt_sports_1', name: 'TNT Sports 1', url: 'https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8' },
-  { key: 'dazn_laliga', name: 'DAZN LaLiga', url: 'http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8' },
-  { key: 'dazn_seriea', name: 'DAZN Serie A', url: 'https://dazn-live.akamaized.net/hls/live/2012345/seriea/master.m3u8' },
-  { key: 'sky_deutschland', name: 'Sky Sport Bundesliga', url: 'https://sportschau-event.ard-mcdn.de/sportschau/event13/hls/de/master.m3u8' },
-  { key: 'ligue1_plus', name: 'Ligue 1+', url: 'https://www.ligue1plus.fr/live.m3u8' },
-  { key: 'paramount_plus', name: 'CBS Sports / Paramount+', url: 'https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8' },
-  
-  // --- کانال‌های رزمی ---
-  { key: 'ufc_fight_pass', name: 'UFC Fight Pass', url: 'http://tv.latintvweb.com:25461/live/almachava001/f9ryNyTnHd/104693.m3u8' }
+  { key: 'bein_es',   name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' }
 ];
 
 async function alive(url) {
@@ -55,11 +46,11 @@ function parse(text) {
     let j = i + 1;
     while (j < lines.length && (lines[j].startsWith('#') || !lines[j].trim())) j++;
     const url = (lines[j] || '').trim();
-    if (!name || !url.startsWith('https://')) continue;
+    if (!name || !url.startsWith('https://')) continue;      // فقط https
     if (/geo-blocked/i.test(name)) continue;
     let host = '';
     try { host = new URL(url).hostname; } catch { continue; }
-    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) continue;
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) continue;          // آدرس IP خام را رد کن
     items.push({ name: name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), url });
   }
   return items;
@@ -108,21 +99,29 @@ for (const [id, cat] of Object.entries(CATS)) {
   categories.push({ id, title: cat.title, channels: good });
 }
 
+// ---------- شبکه‌های سفارشی ----------
+// data/custom-channels.json: هر ورودی { key, name, url, kind }
+//   kind: "link"  → لینک رسمی پخش‌کننده (دکمه مستقیم به سایت/اپ می‌رود)
+//   kind: "stream" یا بدون kind → استریم (فقط اگر اجازه‌ی بازپخش دارید) و از مسیر مینی‌اپ/VLC می‌رود
+let links = [];
 try {
   const custom = JSON.parse(fs.readFileSync('data/custom-channels.json', 'utf8'));
-  const list = custom
+  const valid = custom
     .filter(c => c && c.key && c.name && /^https?:\/\//.test(c.url))
     .filter(c => !usedKeys.has(c.key))
-    .map(c => ({ key: c.key, name: c.name, url: c.url }));
-  list.forEach(c => usedKeys.add(c.key));
-  if (list.length) categories.push({ id: 'custom', title: '🌐 شبکه‌های سفارشی', channels: list });
-  console.log('custom channels:', list.length);
+    .map(c => ({ key: c.key, name: c.name, url: c.url, kind: c.kind === 'link' ? 'link' : 'stream' }));
+  valid.forEach(c => usedKeys.add(c.key));
+
+  const streams = valid.filter(c => c.kind === 'stream').map(({ key, name, url }) => ({ key, name, url }));
+  links = valid.filter(c => c.kind === 'link').map(({ key, name, url }) => ({ key, name, url }));
+  if (streams.length) categories.push({ id: 'custom', title: '🌐 شبکه‌های سفارشی', channels: streams });
+  console.log('custom: streams', streams.length, '| links', links.length);
 } catch {
   console.log('no custom channels file');
 }
 
 fs.writeFileSync(
   'channels.json',
-  JSON.stringify({ updated: new Date().toISOString(), categories }, null, 2)
+  JSON.stringify({ updated: new Date().toISOString(), categories, links }, null, 2)
 );
-console.log('done', categories.map(c => `${c.id}:${c.channels.length}`).join(' '));
+console.log('done', categories.map(c => `${c.id}:${c.channels.length}`).join(' '), '| links:', links.length);
