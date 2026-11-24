@@ -1,1 +1,14 @@
-[]
+[
+  { "key": "sky_sports",     "name": "Sky Sports (بریتانیا)",         "kind": "link", "url": "https://www.skysports.com/" },
+  { "key": "peacock_nbc",    "name": "Peacock / NBC (آمریکا)",         "kind": "link", "url": "https://www.peacocktv.com/" },
+  { "key": "canal_plus",     "name": "Canal+ (فرانسه)",                "kind": "link", "url": "https://www.canalplus.com/" },
+  { "key": "dazn",           "name": "DAZN",                           "kind": "link", "url": "https://www.dazn.com/" },
+  { "key": "espn_plus",      "name": "ESPN+ (آمریکا)",                 "kind": "link", "url": "https://www.espn.com/" },
+  { "key": "premier_sports", "name": "Premier Sports (بریتانیا)",      "kind": "link", "url": "https://www.premiersports.com/" },
+  { "key": "paramount_plus", "name": "Paramount+ (آمریکا)",            "kind": "link", "url": "https://www.paramountplus.com/" },
+  { "key": "tnt_sports",     "name": "TNT Sports (بریتانیا)",          "kind": "link", "url": "https://www.tntsports.co.uk/" },
+  { "key": "sky_de",         "name": "Sky Deutschland (آلمان)",        "kind": "link", "url": "https://www.sky.de/" },
+  { "key": "ligue1_plus",    "name": "Ligue 1+ (فرانسه)",              "kind": "link", "url": "https://www.ligue1.com/" },
+  { "key": "bein_sports",    "name": "beIN Sports (خاورمیانه)",        "kind": "link", "url": "https://www.beinsports.com/" },
+  { "key": "lequipe",        "name": "La Chaîne L'Équipe (فرانسه)",    "kind": "link", "url": "https://www.lequipe.fr/" }
+]
