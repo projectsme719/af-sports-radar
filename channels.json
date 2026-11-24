@@ -2,10 +2,10 @@
   "main": {
     "title": "📺 شبکه‌های اصلی",
     "channels": [
-      // --- کانال‌های قبلی شما (دست نخورده) ---
+      
       { "key": "sportitalia_solocalcio", "name": "Sportitalia Solocalcio", "url": "لینک_قبلی_شما" },
       
-      // --- کانال‌های جدید اضافه شده (فارسی و فوتسال) ---
+      
       { "key": "irib_varzesh", "name": "شبکه ورزش ایران", "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ir.m3u8" },
       { "key": "irib_tv3", "name": "شبکه سه سیما", "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ir.m3u8" },
       { "key": "fifa_plus", "name": "FIFA+ (فوتسال)", "url": "https://d1jpdxpgps9p9.cloudfront.net/fifaplus/index.m3u8" }
@@ -14,7 +14,7 @@
   "football": {
     "title": "⚽ فوتبال (لیگ‌های بزرگ)",
     "channels": [
-      // --- کانال‌های جدید لیگ‌ها ---
+      
       { "key": "sky_sports_football", "name": "Sky Sports Football (انگلیس)", "url": "http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8" },
       { "key": "tnt_sports_1", "name": "TNT Sports 1 (اروپا)", "url": "https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8" },
       { "key": "dazn_laliga", "name": "DAZN LaLiga (اسپانیا)", "url": "http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8" },
