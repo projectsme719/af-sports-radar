@@ -1,0 +1,65 @@
+[
+  { "league": "eng.1", "channels": ["sky_sports", "peacock_nbc"],
+    "when": [
+      { "days": ["sat"], "from": "16:30", "to": "23:59" },
+      { "days": ["sun"], "from": "17:00", "to": "18:00" },
+      { "days": ["sun"], "from": "20:00", "to": "21:00" }
+    ] },
+  { "league": "eng.1", "channels": ["sky_sports"],
+    "when": [ { "days": ["mon"], "from": "23:00", "to": "23:59" } ] },
+  { "league": "eng.1", "channels": ["canal_plus"] },
+
+  { "league": "esp.1", "channels": ["dazn", "espn_plus"],
+    "when": [
+      { "days": ["sat"], "from": "21:30", "to": "23:59" },
+      { "days": ["sun"], "from": "00:00", "to": "01:00" },
+      { "days": ["sun"], "from": "21:30", "to": "23:59" },
+      { "days": ["mon"], "from": "00:00", "to": "01:00" }
+    ] },
+  { "league": "esp.1", "channels": ["dazn"],
+    "when": [ { "days": ["tue"], "from": "00:00", "to": "01:00" } ] },
+  { "league": "esp.1", "channels": ["premier_sports"] },
+
+  { "league": "ita.1", "channels": ["dazn", "paramount_plus"],
+    "when": [
+      { "days": ["sat"], "from": "20:30", "to": "23:30" },
+      { "days": ["sun"], "from": "15:30", "to": "18:30" },
+      { "days": ["sun"], "from": "22:30", "to": "23:59" }
+    ] },
+  { "league": "ita.1", "channels": ["dazn"],
+    "when": [ { "days": ["mon"], "from": "23:00", "to": "23:59" } ] },
+
+  { "league": "ger.1", "channels": ["sky_de"],
+    "when": [ { "days": ["fri"], "from": "23:00", "to": "23:59" } ] },
+  { "league": "ger.1", "channels": ["sky_de", "dazn"],
+    "when": [
+      { "days": ["sat"], "from": "18:00", "to": "19:00" },
+      { "days": ["sun"], "from": "18:00", "to": "19:00" },
+      { "days": ["sun"], "from": "20:00", "to": "21:00" }
+    ] },
+  { "league": "ger.1", "channels": ["espn_plus"] },
+
+  { "league": "fra.1", "channels": ["lequipe"],
+    "when": [ { "days": ["sat"], "from": "00:00", "to": "00:59" } ] },
+  { "league": "fra.1", "channels": ["ligue1_plus", "bein_sports"],
+    "when": [
+      { "days": ["sat"], "from": "19:30", "to": "20:30" },
+      { "days": ["sun"], "from": "00:00", "to": "01:00" },
+      { "days": ["sun"], "from": "17:30", "to": "18:30" },
+      { "days": ["sun"], "from": "19:30", "to": "20:30" },
+      { "days": ["sun"], "from": "23:15", "to": "23:59" }
+    ] },
+
+  { "league": "uefa.champions", "channels": ["tnt_sports", "paramount_plus"],
+    "when": [
+      { "days": ["tue", "wed"], "from": "21:30", "to": "22:30" },
+      { "days": ["wed", "thu"], "from": "00:00", "to": "01:00" }
+    ] },
+  { "league": "uefa.champions", "channels": ["canal_plus", "dazn"] },
+
+  { "league": "ufc", "channels": ["paramount_plus", "tnt_sports"],
+    "when": [
+      { "days": ["sun"], "from": "04:00", "to": "05:00" },
+      { "days": ["sun"], "from": "07:00", "to": "08:00" }
+    ] }
+]
