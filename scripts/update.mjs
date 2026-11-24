@@ -97,6 +97,21 @@ for (const [id, cat] of Object.entries(CATS)) {
   categories.push({ id, title: cat.title, channels: good });
 }
 
+// شبکه‌های سفارشی (فقط جریان‌هایی که اجازه‌ی بازپخششان را دارید)
+// فایل data/custom-channels.json: [{ "key": "...", "name": "...", "url": "https://..." }]
+try {
+  const custom = JSON.parse(fs.readFileSync('data/custom-channels.json', 'utf8'));
+  const list = custom
+    .filter(c => c && c.key && c.name && /^https?:\/\//.test(c.url))
+    .filter(c => !usedKeys.has(c.key))
+    .map(c => ({ key: c.key, name: c.name, url: c.url }));
+  list.forEach(c => usedKeys.add(c.key));
+  if (list.length) categories.push({ id: 'custom', title: '🌐 شبکه‌های سفارشی', channels: list });
+  console.log('custom channels:', list.length);
+} catch {
+  console.log('no custom channels file');
+}
+
 fs.writeFileSync(
   'channels.json',
   JSON.stringify({ updated: new Date().toISOString(), categories }, null, 2)
