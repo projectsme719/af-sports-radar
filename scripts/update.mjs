@@ -9,10 +9,8 @@ const CATS = {
   fight:    { title: '🥊 رزمی',   keywords: ['fight', 'mma', 'boxing', 'wrestling', 'martial', 'combat', 'karate', 'judo', 'ufc', 'pfl', 'bellator'] }
 };
 
-// کانال‌های ثابت: تست نمی‌شوند، چون سرور GitHub در آمریکاست
-// و استریم‌های ایرانی را اشتباهاً «مرده» تشخیص می‌دهد
 const PINNED = [
-  // --- شبکه‌های فارسی و قبلی (بدون تغییر) ---
+  // --- شبکه‌های ایرانی و قبلی ---
   { key: 'varzesh',   name: 'IRIB Varzesh (ایران)', url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8' },
   { key: 'varzishtv', name: 'Varzish TV', url: 'https://af.ayas.ir/hls2/varzeshtv.m3u8' },
   { key: 'persiana',  name: 'Persian Sport', url: 'http://cp11.adabmedia.com/hls2/persiana.m3u8' },
@@ -21,14 +19,17 @@ const PINNED = [
   { key: 'bein1',     name: 'beIN Sports 1 (Xtra)', url: 'https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8' },
   { key: 'bein_es',   name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' },
   
-  // --- کانال‌های جدید اضافه شده برای لیگ‌ها ---
-  { key: 'sky_sports_football', name: 'Sky Sports Football (انگلیس)', url: 'http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8' },
-  { key: 'tnt_sports_1', name: 'TNT Sports 1 (اروپا)', url: 'https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8' },
-  { key: 'dazn_laliga', name: 'DAZN LaLiga (اسپانیا)', url: 'http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8' },
-  { key: 'dazn_seriea', name: 'DAZN Serie A (ایتالیا)', url: 'https://dazn-live.akamaized.net/hls/live/2012345/seriea/master.m3u8' },
-  { key: 'sky_deutschland', name: 'Sky Sport Bundesliga (آلمان)', url: 'https://sportschau-event.ard-mcdn.de/sportschau/event13/hls/de/master.m3u8' },
-  { key: 'ligue1_plus', name: 'Ligue 1+ (فرانسه)', url: 'https://www.ligue1plus.fr/live.m3u8' },
-  { key: 'paramount_plus', name: 'CBS Sports / Paramount+ (آمریکا)', url: 'https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8' }
+  // --- کانال‌های جدید لیگ‌ها ---
+  { key: 'sky_sports_football', name: 'Sky Sports Football', url: 'http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8' },
+  { key: 'tnt_sports_1', name: 'TNT Sports 1', url: 'https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8' },
+  { key: 'dazn_laliga', name: 'DAZN LaLiga', url: 'http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8' },
+  { key: 'dazn_seriea', name: 'DAZN Serie A', url: 'https://dazn-live.akamaized.net/hls/live/2012345/seriea/master.m3u8' },
+  { key: 'sky_deutschland', name: 'Sky Sport Bundesliga', url: 'https://sportschau-event.ard-mcdn.de/sportschau/event13/hls/de/master.m3u8' },
+  { key: 'ligue1_plus', name: 'Ligue 1+', url: 'https://www.ligue1plus.fr/live.m3u8' },
+  { key: 'paramount_plus', name: 'CBS Sports / Paramount+', url: 'https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8' },
+  
+  // --- کانال‌های رزمی ---
+  { key: 'ufc_fight_pass', name: 'UFC Fight Pass', url: 'http://tv.latintvweb.com:25461/live/almachava001/f9ryNyTnHd/104693.m3u8' }
 ];
 
 async function alive(url) {
@@ -54,11 +55,11 @@ function parse(text) {
     let j = i + 1;
     while (j < lines.length && (lines[j].startsWith('#') || !lines[j].trim())) j++;
     const url = (lines[j] || '').trim();
-    if (!name || !url.startsWith('https://')) continue;      // فقط https
+    if (!name || !url.startsWith('https://')) continue;
     if (/geo-blocked/i.test(name)) continue;
     let host = '';
     try { host = new URL(url).hostname; } catch { continue; }
-    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) continue;          // آدرس IP خام را رد کن
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) continue;
     items.push({ name: name.replace(/\s*\(.*?\)\s*/g, ' ').trim(), url });
   }
   return items;
