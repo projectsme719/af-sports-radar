@@ -1,118 +1,36 @@
 {
-  "updated": "2026-11-24T00:05:24.088Z",
-  "categories": [
-    {
-      "id": "main",
-      "title": "📺 شبکه‌های اصلی",
-      "channels": [
-        {
-          "key": "varzesh",
-          "name": "IRIB Varzesh (ایران)",
-          "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8"
-        },
-        {
-          "key": "varzishtv",
-          "name": "Varzish TV",
-          "url": "https://af.ayas.ir/hls2/varzeshtv.m3u8"
-        },
-        {
-          "key": "persiana",
-          "name": "Persian Sport",
-          "url": "http://cp11.adabmedia.com/hls2/persiana.m3u8"
-        },
-        {
-          "key": "irtv3",
-          "name": "IRTV 3 (صدا و سیما)",
-          "url": "https://ncdn.telewebion.ir/tv3/live/playlist.m3u8"
-        },
-        {
-          "key": "turkmen",
-          "name": "Türkmen Sporty",
-          "url": "https://alpha.tv.online.tm/hls/ch004.m3u8"
-        },
-        {
-          "key": "bein1",
-          "name": "beIN Sports 1 (Xtra)",
-          "url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8"
-        },
-        {
-          "key": "bein_es",
-          "name": "beIN Sports (اسپانیایی)",
-          "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "football",
-      "title": "⚽ فوتبال",
-      "channels": [
-        {
-          "key": "sportitalia_solocalcio",
-          "name": "Sportitalia Solocalcio",
-          "url": "https://distribution.sportitalialive.it/sportitalia/sisolocalcio_abr/playlist.m3u8"
-        }
-      ]
-    },
-    {
-      "id": "futsal",
-      "title": "🏟 فوتسال",
-      "channels": []
-    },
-    {
-      "id": "fight",
-      "title": "🥊 رزمی",
-      "channels": [
-        {
-          "key": "bellator_mma",
-          "name": "Bellator MMA",
-          "url": "https://jmp2.uk/plu-5ebc8688f3697d00072f7cf8.m3u8"
-        },
-        {
-          "key": "dazn_combat",
-          "name": "DAZN Combat",
-          "url": "https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8"
-        },
-        {
-          "key": "fightbox",
-          "name": "FightBox",
-          "url": "https://webtvstream.bhtelecom.ba/fightbox.m3u8"
-        },
-        {
-          "key": "fightbox_hd",
-          "name": "FightBox HD",
-          "url": "https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8"
-        },
-        {
-          "key": "glory_kickboxing_poland",
-          "name": "Glory Kickboxing Poland",
-          "url": "https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8"
-        },
-        {
-          "key": "mma_tv_com",
-          "name": "MMA-TV.com",
-          "url": "https://stream8.cinerama.uz/1226/tracks-v1a1/mono.m3u8"
-        },
-        {
-          "key": "persiana_fight",
-          "name": "Persiana Fight",
-          "url": "https://fighthls.persiana.live/hls/stream.m3u8"
-        },
-        {
-          "key": "pfl_mma",
-          "name": "PFL MMA",
-          "url": "https://jmp2.uk/plu-64f6180130ab3300083d896b.m3u8"
-        },
-        {
-          "key": "swerve_combat",
-          "name": "Swerve Combat",
-          "url": "https://linear-253.frequency.stream/mt/roku/253/hls/master/playlist.m3u8"
-        },
-        {
-          "key": "tvs_boxing",
-          "name": "TVS Boxing",
-          "url": "https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8"
-        }
-      ]
-    }
-  ]
+  "main": {
+    "title": "📺 شبکه‌های اصلی",
+    "channels": [
+      { "key": "irib_varzesh", "name": "شبکه ورزش ایران (IRIB Varzesh)", "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ir.m3u8" },
+      { "key": "irib_tv3", "name": "شبکه سه سیما (IRIB TV3)", "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ir.m3u8" },
+      { "key": "fifa_plus", "name": "FIFA+ (فوتسال)", "url": "https://d1jpdxpgps9p9.cloudfront.net/fifaplus/index.m3u8" }
+    ]
+  },
+  "football": {
+    "title": "⚽ فوتبال (لیگ‌های بزرگ)",
+    "channels": [
+      { "key": "sky_sports_football", "name": "Sky Sports Football (انگلیس)", "url": "http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8" },
+      { "key": "tnt_sports_1", "name": "TNT Sports 1 (اروپا)", "url": "https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8" },
+      { "key": "dazn_laliga", "name": "DAZN LaLiga (اسپانیا)", "url": "http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8" },
+      { "key": "dazn_seriea", "name": "DAZN Serie A (ایتالیا)", "url": "https://dazn-live.akamaized.net/hls/live/2012345/seriea/master.m3u8" },
+      { "key": "sky_deutschland", "name": "Sky Sport Bundesliga (آلمان)", "url": "https://sportschau-event.ard-mcdn.de/sportschau/event13/hls/de/master.m3u8" },
+      { "key": "ligue1_plus", "name": "Ligue 1+ (فرانسه)", "url": "https://www.ligue1plus.fr/live.m3u8" },
+      { "key": "paramount_plus", "name": "CBS Sports / Paramount+ (آمریکا)", "url": "https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8" }
+    ]
+  },
+  "futsal": {
+    "title": "🤾‍♂️ فوتسال",
+    "channels": [
+      { "key": "fifa_plus_futsal", "name": "FIFA+ Futsal", "url": "https://d1jpdxpgps9p9.cloudfront.net/fifaplus/index.m3u8" }
+    ]
+  },
+  "fight": {
+    "title": "🥊 رزمی (UFC و MMA)",
+    "channels": [
+      { "key": "ufc_fight_pass", "name": "UFC Fight Pass", "url": "http://tv.latintvweb.com:25461/live/almachava001/f9ryNyTnHd/104693.m3u8" },
+      { "key": "tnt_sports_ufc", "name": "TNT Sports UFC (بریتانیا)", "url": "https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8" },
+      { "key": "paramount_ufc", "name": "Paramount+ UFC (آمریکا)", "url": "https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8" }
+    ]
+  }
 }
