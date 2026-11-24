@@ -16,6 +16,7 @@ jobs:
       - run: node scripts/fixtures.mjs
         env:
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # این خط اضافه شد
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
