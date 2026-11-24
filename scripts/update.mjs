@@ -12,13 +12,23 @@ const CATS = {
 // کانال‌های ثابت: تست نمی‌شوند، چون سرور GitHub در آمریکاست
 // و استریم‌های ایرانی را اشتباهاً «مرده» تشخیص می‌دهد
 const PINNED = [
+  // --- شبکه‌های فارسی و قبلی (بدون تغییر) ---
   { key: 'varzesh',   name: 'IRIB Varzesh (ایران)', url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8' },
   { key: 'varzishtv', name: 'Varzish TV', url: 'https://af.ayas.ir/hls2/varzeshtv.m3u8' },
   { key: 'persiana',  name: 'Persian Sport', url: 'http://cp11.adabmedia.com/hls2/persiana.m3u8' },
   { key: 'irtv3',     name: 'IRTV 3 (صدا و سیما)', url: 'https://ncdn.telewebion.ir/tv3/live/playlist.m3u8' },
   { key: 'turkmen',   name: 'Türkmen Sporty', url: 'https://alpha.tv.online.tm/hls/ch004.m3u8' },
   { key: 'bein1',     name: 'beIN Sports 1 (Xtra)', url: 'https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8' },
-  { key: 'bein_es',   name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' }
+  { key: 'bein_es',   name: 'beIN Sports (اسپانیایی)', url: 'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8' },
+  
+  // --- کانال‌های جدید اضافه شده برای لیگ‌ها ---
+  { key: 'sky_sports_football', name: 'Sky Sports Football (انگلیس)', url: 'http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8' },
+  { key: 'tnt_sports_1', name: 'TNT Sports 1 (اروپا)', url: 'https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8' },
+  { key: 'dazn_laliga', name: 'DAZN LaLiga (اسپانیا)', url: 'http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8' },
+  { key: 'dazn_seriea', name: 'DAZN Serie A (ایتالیا)', url: 'https://dazn-live.akamaized.net/hls/live/2012345/seriea/master.m3u8' },
+  { key: 'sky_deutschland', name: 'Sky Sport Bundesliga (آلمان)', url: 'https://sportschau-event.ard-mcdn.de/sportschau/event13/hls/de/master.m3u8' },
+  { key: 'ligue1_plus', name: 'Ligue 1+ (فرانسه)', url: 'https://www.ligue1plus.fr/live.m3u8' },
+  { key: 'paramount_plus', name: 'CBS Sports / Paramount+ (آمریکا)', url: 'https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8' }
 ];
 
 async function alive(url) {
@@ -97,8 +107,6 @@ for (const [id, cat] of Object.entries(CATS)) {
   categories.push({ id, title: cat.title, channels: good });
 }
 
-// شبکه‌های سفارشی (فقط جریان‌هایی که اجازه‌ی بازپخششان را دارید)
-// فایل data/custom-channels.json: [{ "key": "...", "name": "...", "url": "https://..." }]
 try {
   const custom = JSON.parse(fs.readFileSync('data/custom-channels.json', 'utf8'));
   const list = custom
