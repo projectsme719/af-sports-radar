@@ -1,111 +1,37 @@
-// ---------- شبکه‌های پیش‌فرض: همه‌ی بازی‌های فوتبال با همین شبکه‌ها پست می‌شوند ----------
-export const DEFAULT_CHANNELS = ['varzesh', 'varzishtv', 'persiana', 'irtv3', 'turkmen', 'bein1', 'bein_es'];
+// تنظیمات منطقه زمانی به وقت کابل افغانستان
+export const TIMEZONE = "Asia/Kabul";
 
-// ---------- شبکه‌های ثابت با گزارش فارسی: همیشه در پست‌ها هستند ----------
-// برای رزمی عمداً خالی است (نمی‌دانیم این شبکه‌ها رویدادهای رزمی را پخش می‌کنند یا نه).
-export const ALWAYS_CHANNELS = {
-  football: ['varzesh', 'irtv3'],
-  futsal:   ['varzesh', 'irtv3'],
-  fight:    []
-};
-
-// ---------- شبکه‌های اختصاصی هر لیگ (کلید کانال از channels.json یا ~کلمه) ----------
-// اینجا فقط شبکه‌هایی بگذارید که مجاز به بازپخششان هستید.
-export const LEAGUE_CHANNELS = {
-  'eng.1': [],
-  'esp.1': [],
-  'ita.1': [],
-  'ger.1': [],
-  'fra.1': [],
-  'uefa.champions': []
-};
-
-// ---------- لیگ‌ها (شناسه‌ی ESPN) ----------
+// لیگ‌های فوتبال (لیگ‌های قبلی حفظ شده + لیگ‌های جدید)
 export const LEAGUES = [
-  { slug: 'eng.1',          name: 'لیگ برتر انگلیس',   enabled: true },
-  { slug: 'esp.1',          name: 'لالیگا اسپانیا',     enabled: true },
-  { slug: 'ita.1',          name: 'سری آ ایتالیا',      enabled: true },
-  { slug: 'ger.1',          name: 'بوندسلیگا آلمان',    enabled: true },
-  { slug: 'fra.1',          name: 'لیگ ۱ فرانسه',       enabled: true },
-  { slug: 'uefa.champions', name: 'لیگ قهرمانان اروپا', enabled: true }
+  { id: "eng.1", name: "Premier League", faName: "لیگ برتر انگلیس", url: "https://www.premierleague.com" },
+  { id: "esp.1", name: "La Liga", faName: "لالیگا اسپانیا", url: "https://www.laliga.com" },
+  { id: "ita.1", name: "Serie A", faName: "سری آ ایتالیا", url: "https://www.legaseriea.it" },
+  { id: "ger.1", name: "Bundesliga", faName: "بوندس‌لیگا آلمان", url: "https://www.bundesliga.com" },
+  { id: "fra.1", name: "Ligue 1", faName: "لیگ ۱ فرانسه", url: "https://www.ligue1.com" },
+  { id: "uefa.champions", name: "UEFA Champions League", faName: "لیگ قهرمانان اروپا", url: "https://www.uefa.com/uefachampionsleague" }
 ];
 
-// ---------- احتمال تقریبی پخش هر لیگ از هر شبکه (۰ تا ۱) ----------
-// ⚠️ تخمین است، نه اندازه‌گیری. با تجربه‌ی خودتان تنظیم کنید.
-// شبکه‌ای که برای یک لیگ بالاترین عدد را داشته باشد و عددش ≥ RECOMMEND_MIN باشد،
-// با ⭐ اول لیست می‌آید و در کپشن «شبکه‌ی پیشنهادی» اعلام می‌شود.
-export const BROADCAST = {
-  'eng.1':          { varzesh: 0.60, varzishtv: 0.25, persiana: 0.25 },
-  'esp.1':          { varzesh: 0.55, varzishtv: 0.25, persiana: 0.25 },
-  'ita.1':          { varzesh: 0.55, varzishtv: 0.25, persiana: 0.25 },
-  'ger.1':          { varzesh: 0.50, varzishtv: 0.25, persiana: 0.25 },
-  'fra.1':          { varzesh: 0.30, varzishtv: 0.25, persiana: 0.25 },
-  'uefa.champions': { varzesh: 0.70, varzishtv: 0.25, persiana: 0.25, irtv3: 0.15 }
+// اتصال لیگ‌ها به کانال‌های پخش‌کننده در channels.json
+export const LEAGUE_CHANNELS = {
+  "eng.1": ["sky_sports_football", "tnt_sports_1"],
+  "esp.1": ["dazn_laliga", "paramount_plus"],
+  "ita.1": ["dazn_seriea", "paramount_plus"],
+  "ger.1": ["sky_deutschland", "tnt_sports_1"],
+  "fra.1": ["ligue1_plus", "tnt_sports_1"],
+  "uefa.champions": ["tnt_sports_1", "paramount_plus"]
 };
-export const DEFAULT_PROB = 0.10;     // شبکه‌هایی که در جدول بالا نیستند
-export const RECOMMEND_MIN = 0.50;    // حداقل احتمال برای پیشنهاد
 
-// ---------- ماژول‌ها ----------
-export const FOOTBALL = { days: 8, durationMin: 130 };
+// تنظیمات فوتسال
+export const FUTSAL = {
+  channels: ["fifa_plus_futsal", "irib_varzesh"]
+};
 
-// فوتسال: شبکه‌ها را بعداً اینجا بگذارید، مثلاً ['varzishtv', 'persiana']
-export const FUTSAL = { durationMin: 100, channels: [] };
-
-// رزمی: شبکه‌ها را بعداً اینجا بگذارید، مثلاً ['~bellator', '~pfl']
+// تنظیمات رزمی (UFC)
 export const FIGHT = {
-  days: 8,
-  durationMin: 240,
-  channels: [],
-  useEspn: true,
-  espnLeagues: { pfl: 'PFL', bellator: 'Bellator' }
+  channels: ["ufc_fight_pass", "tnt_sports_ufc", "paramount_ufc", "irib_varzesh"],
+  espnLeagues: ["ufc"] 
 };
 
-// ---------- اخبار از Google News RSS ----------
-// fallbackImage: آدرس یک عکس ثابت (https) برای وقتی که خبر عکس ندارد؛ خالی = بدون عکس
-const EN = { hl: 'en-US', gl: 'US', ceid: 'US:en' };
-export const NEWS = {
-  enabled: true,
-  maxPerRun: 2,      // حداکثر خبر در هر اجرا (هر ۵ دقیقه)
-  maxPerDay: 30,     // حداکثر خبر در روز (به وقت کابل)
-  topics: [
-    {
-      key: 'football', icon: '⚽', title: 'فوتبال', locale: EN, fallbackImage: '',
-      q: '("Premier League" OR "La Liga" OR "Serie A" OR "Bundesliga" OR "Ligue 1" OR "Champions League") when:2h'
-    },
-    { key: 'futsal', icon: '🥅', title: 'فوتسال', locale: EN, fallbackImage: '', q: 'futsal when:12h' },
-    { key: 'fight',  icon: '🥊', title: 'رزمی',   locale: EN, fallbackImage: '', q: '(UFC OR Bellator OR PFL OR MMA OR boxing) when:3h' }
-  ]
-};
-
-// ---------- ترجمه‌ی کپشن اخبار با Gemini ----------
-export const GEMINI = {
-  enabled: true,
-  // به ترتیب امتحان می‌شوند. نام‌های معتبر را از خروجی check-api بردارید.
-  models: ['gemini-3.5-flash-lite', 'gemini-3.6-flash'],
-  maxCallsPerDay: 60,        // سقف احتیاطی (ما معمولاً کمتر از ۳۰ مصرف می‌کنیم)
-  maxChars: 220,             // حداکثر طول کپشن
-  fallbackToEnglish: true    // اگر Gemini خطا داد، تیتر انگلیسی ارسال شود (false = ارسال نشود)
-};
-
-// ---------- پیام راهنمای کاربران (با scripts/guide.mjs سنجاق می‌شود) ----------
-export const GUIDE = {
-  text:
-    '📲 راهنمای تماشای مسابقات\n\n' +
-    'برای دیدن بازی‌ها فقط به پلیر VLC نیاز دارید؛ کاملاً رایگان است.\n\n' +
-    '1️⃣ VLC را از یکی از دکمه‌های زیر نصب کنید.\n' +
-    '2️⃣ سر ساعت هر مسابقه، یک پست «🔴 پخش زنده» در کانال می‌آید.\n' +
-    '3️⃣ روی دکمه‌ی یکی از شبکه‌ها بزنید و در صفحه‌ی باز شده «باز کردن در VLC» را انتخاب کنید.\n\n' +
-    '⭐ همه‌ی شبکه‌ها هر بازی را پخش نمی‌کنند. اول شبکه‌ی ستاره‌دار (بیشترین احتمال پخش) را امتحان کنید؛ ' +
-    'اگر بازی را نداشت، سراغ شبکه‌ی بعدی بروید.\n\n' +
-    'ℹ️ اگر تصویر نیامد، دوباره امتحان کنید یا شبکه‌ی دیگری را انتخاب کنید؛ ممکن است سرور آن شبکه مشغول باشد.',
-  buttons: [
-    [{ text: '📱 VLC برای اندروید', url: 'https://play.google.com/store/apps/details?id=org.videolan.vlc' }],
-    [{ text: '🍎 VLC برای آیفون', url: 'https://apps.apple.com/app/vlc-for-mobile/id650377962' }],
-    [{ text: '💻 VLC برای کامپیوتر', url: 'https://www.videolan.org/vlc/' }]
-  ]
-};
-
-// ---------- وضعیت‌های مسابقه (بعد از یکسان‌سازی در poll.mjs) ----------
-export const FINISHED = new Set(['FT', 'AET', 'PEN']);
-export const CANCELLED = new Set(['PST', 'CANC', 'ABD', 'AWD', 'WO']);
-export const LIVE = new Set(['1H', 'HT', '2H', 'ET', 'BT', 'P', 'LIVE', 'INT', 'SUSP']);
+// لینک اتوماتیک پلی‌لیست پروژه شما (برای دکمه شیشه‌ای)
+export const PROJECT_PLAYLIST_URL = "https://raw.githubusercontent.com/projectsme719/iptv-stream-/main/playlist.m3u"; 
+// (اگر نام فایل پلی‌لیست پروژه شما چیز دیگری است، این لینک را تغییر دهید)
