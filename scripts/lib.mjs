@@ -43,11 +43,15 @@ export function isIranDomestic(m) {
 }
 
 // ---------- کانال‌ها ----------
+// استریم‌ها در categories هستند و لینک‌های رسمی (kind: 'link') در links
 export function loadChannels() {
-  const data = readJson('channels.json', { categories: [] });
+  const data = readJson('channels.json', { categories: [], links: [] });
   const map = new Map();
-  for (const c of data.categories) {
+  for (const c of data.categories || []) {
     for (const ch of c.channels) if (ch.key && !map.has(ch.key)) map.set(ch.key, ch);
+  }
+  for (const ch of data.links || []) {
+    if (ch.key && !map.has(ch.key)) map.set(ch.key, { ...ch, kind: 'link' });
   }
   return map;
 }
