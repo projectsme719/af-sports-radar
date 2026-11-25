@@ -399,6 +399,27 @@
     ]
   },
   {
+    "id": "es_401878749",
+    "apiId": "401878749",
+    "league": "eng.1",
+    "type": "football",
+    "comp": "لیگ برتر انگلیس",
+    "title": "Spurs - Fulham",
+    "kickoff": "2026-12-03T20:00Z",
+    "durationMin": 130,
+    "channels": [
+      "sky_sports_football",
+      "tnt_sports_1",
+      "varzesh",
+      "varzishtv",
+      "persiana",
+      "irtv3",
+      "turkmen",
+      "bein1",
+      "bein_es"
+    ]
+  },
+  {
     "id": "es_401882791",
     "apiId": "401882791",
     "league": "esp.1",
@@ -1229,195 +1250,6 @@
     "channels": [
       "ligue1_plus",
       "tnt_sports_1",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915380",
-    "apiId": "401915380",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Bodo/Glimt - LASK Linz",
-    "kickoff": "2026-11-24T17:45Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915300",
-    "apiId": "401915300",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Galatasaray - Aston Villa",
-    "kickoff": "2026-11-24T17:45Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915295",
-    "apiId": "401915295",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Arsenal - Dortmund",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915296",
-    "apiId": "401915296",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Como - AEK Athens",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915294",
-    "apiId": "401915294",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Feyenoord - FC Porto",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915379",
-    "apiId": "401915379",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Man City - Napoli",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915299",
-    "apiId": "401915299",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "RB Leipzig - Lens",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915298",
-    "apiId": "401915298",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Real Madrid - PSV",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915297",
-    "apiId": "401915297",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "S Bratislava - Betis",
-    "kickoff": "2026-11-24T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
       "varzesh",
       "varzishtv",
       "persiana",
