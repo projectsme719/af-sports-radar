@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24T16:48:33.584Z",
+  "updated": "2026-11-25T01:48:53.134Z",
   "categories": [
     {
       "id": "main",
@@ -39,46 +39,6 @@
           "key": "bein_es",
           "name": "beIN Sports (اسپانیایی)",
           "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8"
-        },
-        {
-          "key": "sky_sports_football",
-          "name": "Sky Sports Football",
-          "url": "http://cds.a3g6t8m9.hwcdn.net/caliveorigin/skysports1.stream/chunklist.m3u8"
-        },
-        {
-          "key": "tnt_sports_1",
-          "name": "TNT Sports 1",
-          "url": "https://d10rltuy0iweup.cloudfront.net/TNT1/myStream/playlist.m3u8"
-        },
-        {
-          "key": "dazn_laliga",
-          "name": "DAZN LaLiga",
-          "url": "http://1f93dd99.cbilant.com/iptv/FM2YENVSTBPDB8TVMWRDHWGP/31856/index.m3u8"
-        },
-        {
-          "key": "dazn_seriea",
-          "name": "DAZN Serie A",
-          "url": "https://dazn-live.akamaized.net/hls/live/2012345/seriea/master.m3u8"
-        },
-        {
-          "key": "sky_deutschland",
-          "name": "Sky Sport Bundesliga",
-          "url": "https://sportschau-event.ard-mcdn.de/sportschau/event13/hls/de/master.m3u8"
-        },
-        {
-          "key": "ligue1_plus",
-          "name": "Ligue 1+",
-          "url": "https://www.ligue1plus.fr/live.m3u8"
-        },
-        {
-          "key": "paramount_plus",
-          "name": "CBS Sports / Paramount+",
-          "url": "https://cbsn-us-params.akamaized.net/hls/live/2007337/cbsn/master.m3u8"
-        },
-        {
-          "key": "ufc_fight_pass",
-          "name": "UFC Fight Pass",
-          "url": "http://tv.latintvweb.com:25461/live/almachava001/f9ryNyTnHd/104693.m3u8"
         }
       ]
     },
@@ -153,6 +113,79 @@
           "url": "https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8"
         }
       ]
+    },
+    {
+      "id": "leagues",
+      "title": "🏆 لیگ‌ها",
+      "channels": [
+        {
+          "key": "strongman_champions_league",
+          "name": "Strongman Champions League",
+          "url": "https://rightsboosterltd-scl-1-us.xumo.wurl.tv/playlist.m3u8"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "key": "sky_sports",
+      "name": "Sky Sports (بریتانیا)",
+      "url": "https://www.skysports.com/"
+    },
+    {
+      "key": "peacock_nbc",
+      "name": "Peacock / NBC (آمریکا)",
+      "url": "https://www.peacocktv.com/"
+    },
+    {
+      "key": "canal_plus",
+      "name": "Canal+ (فرانسه)",
+      "url": "https://www.canalplus.com/"
+    },
+    {
+      "key": "dazn",
+      "name": "DAZN",
+      "url": "https://www.dazn.com/"
+    },
+    {
+      "key": "espn_plus",
+      "name": "ESPN+ (آمریکا)",
+      "url": "https://www.espn.com/"
+    },
+    {
+      "key": "premier_sports",
+      "name": "Premier Sports (بریتانیا)",
+      "url": "https://www.premiersports.com/"
+    },
+    {
+      "key": "paramount_plus",
+      "name": "Paramount+ (آمریکا)",
+      "url": "https://www.paramountplus.com/"
+    },
+    {
+      "key": "tnt_sports",
+      "name": "TNT Sports (بریتانیا)",
+      "url": "https://www.tntsports.co.uk/"
+    },
+    {
+      "key": "sky_de",
+      "name": "Sky Deutschland (آلمان)",
+      "url": "https://www.sky.de/"
+    },
+    {
+      "key": "ligue1_plus",
+      "name": "Ligue 1+ (فرانسه)",
+      "url": "https://www.ligue1.com/"
+    },
+    {
+      "key": "bein_sports",
+      "name": "beIN Sports (خاورمیانه)",
+      "url": "https://www.beinsports.com/"
+    },
+    {
+      "key": "lequipe",
+      "name": "La Chaîne L'Équipe (فرانسه)",
+      "url": "https://www.lequipe.fr/"
     }
   ]
 }
