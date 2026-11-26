@@ -1,0 +1,9 @@
+[
+  { "key": "varzesh",   "name": "IRIB Varzesh (ایران)",      "url": "https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8" },
+  { "key": "varzishtv", "name": "Varzish TV",                "url": "https://af.ayas.ir/hls2/varzeshtv.m3u8" },
+  { "key": "persiana",  "name": "Persian Sport",             "url": "http://cp11.adabmedia.com/hls2/persiana.m3u8" },
+  { "key": "irtv3",     "name": "IRTV 3 (صدا و سیما)",       "url": "https://ncdn.telewebion.ir/tv3/live/playlist.m3u8" },
+  { "key": "turkmen",   "name": "Türkmen Sporty",            "url": "https://alpha.tv.online.tm/hls/ch004.m3u8" },
+  { "key": "bein1",     "name": "beIN Sports 1 (Xtra)",      "url": "https://amg01334-beinsportsllc-beinxtraesp-localnow-aekzc.amagi.tv/playlistR1080p.m3u8" },
+  { "key": "bein_es",   "name": "beIN Sports (اسپانیایی)",   "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8" }
+]
