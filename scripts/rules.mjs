@@ -29,17 +29,29 @@ function inWindow(startMs, w) {
   return mins >= from && mins <= to;
 }
 
-// کلید شبکه‌های قانون‌های منطبق با این مسابقه
-export function ruleChannels(m, startMs, rules) {
+// قانون‌های منطبق با این مسابقه. onlyTimed=true یعنی فقط قانون‌هایی که «ساعت» دارند و ساعتشان خورده است
+function matchRules(m, startMs, rules, onlyTimed) {
   const out = [];
   for (const r of rules) {
     if (!r || !Array.isArray(r.channels)) continue;
     if (r.league && r.league !== '*' && r.league !== m.league) continue;
     if (r.type && r.type !== m.type) continue;
-    if (Array.isArray(r.when) && r.when.length && !r.when.some(w => inWindow(startMs, w))) continue;
+    const timed = Array.isArray(r.when) && r.when.length > 0;
+    if (timed && !r.when.some(w => inWindow(startMs, w))) continue;
+    if (onlyTimed && !timed) continue;
     for (const c of r.channels) if (!out.includes(c)) out.push(c);
   }
   return out;
+}
+
+// همه‌ی شبکه‌های قانون‌های منطبق (قانون بدون ساعت = برای کل لیگ)
+export function ruleChannels(m, startMs, rules) {
+  return matchRules(m, startMs, rules, false);
+}
+
+// فقط شبکه‌هایی که قانونِ دارای ساعتشان با ساعت این بازی خورده (اولویت بالا)
+export function ruleChannelsTimed(m, startMs, rules) {
+  return matchRules(m, startMs, rules, true);
 }
 
 // شبکه‌های خودکار پلی‌لیست که نامشان به لیگ می‌خورد

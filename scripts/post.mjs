@@ -6,7 +6,7 @@ import {
 import {
   FINISHED, CANCELLED, LIVE, BROADCAST, DEFAULT_PROB, RECOMMEND_MIN, ALWAYS_CHANNELS
 } from './config.mjs';
-import { loadRules, ruleChannels, autoChannels } from './rules.mjs';
+import { loadRules, ruleChannels, ruleChannelsTimed, autoChannels } from './rules.mjs';
 
 const TOKEN = process.env.BOT_TOKEN;
 const CHAT = process.env.CHANNEL_ID;
@@ -98,6 +98,7 @@ for (const m of merged.values()) {
   const always = ALWAYS_CHANNELS[type] || [];
   const own = Array.isArray(m.channels) ? m.channels : (m.channel ? [m.channel] : []);
   const fromRules = ruleChannels({ league: m.league, type }, start, rules);
+  const timedRules = new Set(ruleChannelsTimed({ league: m.league, type }, start, rules));   // فقط قانون‌های دارای ساعتِ منطبق
   const fromAuto = autoChannels(m.league, channels);
   const refs = [...fromRules, ...own, ...fromAuto, ...always];
 
@@ -112,7 +113,7 @@ for (const m of merged.values()) {
       fa: always.includes(ref),            // شبکه‌ی ایرانی با گزارش فارسی
       link: ch.kind === 'link',            // لینک رسمی پخش‌کننده
       url: ch.url,
-      rule: fromRules.includes(ref)
+      rule: timedRules.has(ref)            // فقط قانونِ دارای ساعت امتیاز بالا می‌گیرد
     });
   }
   if (!cands.length) continue;
