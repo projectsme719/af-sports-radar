@@ -672,6 +672,27 @@
     ]
   },
   {
+    "id": "es_401882786",
+    "apiId": "401882786",
+    "league": "esp.1",
+    "type": "football",
+    "comp": "لالیگا اسپانیا",
+    "title": "Alavés - Espanyol",
+    "kickoff": "2026-12-04T20:00Z",
+    "durationMin": 130,
+    "channels": [
+      "dazn_laliga",
+      "paramount_plus",
+      "varzesh",
+      "varzishtv",
+      "persiana",
+      "irtv3",
+      "turkmen",
+      "bein1",
+      "bein_es"
+    ]
+  },
+  {
     "id": "es_401875004",
     "apiId": "401875004",
     "league": "ita.1",
@@ -882,6 +903,27 @@
     ]
   },
   {
+    "id": "es_401874984",
+    "apiId": "401874984",
+    "league": "ita.1",
+    "type": "football",
+    "comp": "سری آ ایتالیا",
+    "title": "Bologna - AS Roma",
+    "kickoff": "2026-12-04T19:45Z",
+    "durationMin": 130,
+    "channels": [
+      "dazn_seriea",
+      "paramount_plus",
+      "varzesh",
+      "varzishtv",
+      "persiana",
+      "irtv3",
+      "turkmen",
+      "bein1",
+      "bein_es"
+    ]
+  },
+  {
     "id": "es_401884720",
     "apiId": "401884720",
     "league": "ger.1",
@@ -1057,6 +1099,27 @@
     "comp": "بوندسلیگا آلمان",
     "title": "Dortmund - Leverkusen",
     "kickoff": "2026-11-29T18:30Z",
+    "durationMin": 130,
+    "channels": [
+      "sky_deutschland",
+      "tnt_sports_1",
+      "varzesh",
+      "varzishtv",
+      "persiana",
+      "irtv3",
+      "turkmen",
+      "bein1",
+      "bein_es"
+    ]
+  },
+  {
+    "id": "es_401884718",
+    "apiId": "401884718",
+    "league": "ger.1",
+    "type": "football",
+    "comp": "بوندسلیگا آلمان",
+    "title": "Bayern - Paderborn",
+    "kickoff": "2026-12-04T19:30Z",
     "durationMin": 130,
     "channels": [
       "sky_deutschland",
@@ -1260,185 +1323,17 @@
     ]
   },
   {
-    "id": "es_401915378",
-    "apiId": "401915378",
-    "league": "uefa.champions",
+    "id": "es_401876378",
+    "apiId": "401876378",
+    "league": "fra.1",
     "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Sabah - Barcelona",
-    "kickoff": "2026-11-25T17:45Z",
+    "comp": "لیگ ۱ فرانسه",
+    "title": "Toulouse - PSG",
+    "kickoff": "2026-12-04T19:45Z",
     "durationMin": 130,
     "channels": [
+      "ligue1_plus",
       "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915293",
-    "apiId": "401915293",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Slavia Prague - Villarreal",
-    "kickoff": "2026-11-25T17:45Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915291",
-    "apiId": "401915291",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Atlético - Viking FK",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915292",
-    "apiId": "401915292",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Club Brugge - Liverpool",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915376",
-    "apiId": "401915376",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Inter Milan - Stuttgart",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915377",
-    "apiId": "401915377",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Lille - Bayern",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915374",
-    "apiId": "401915374",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "PSG - AS Roma",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915375",
-    "apiId": "401915375",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Shakhtar - Fenerbahce",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
-      "varzesh",
-      "varzishtv",
-      "persiana",
-      "irtv3",
-      "turkmen",
-      "bein1",
-      "bein_es"
-    ]
-  },
-  {
-    "id": "es_401915373",
-    "apiId": "401915373",
-    "league": "uefa.champions",
-    "type": "football",
-    "comp": "لیگ قهرمانان اروپا",
-    "title": "Sporting - Man Utd",
-    "kickoff": "2026-11-25T20:00Z",
-    "durationMin": 130,
-    "channels": [
-      "tnt_sports_1",
-      "paramount_plus",
       "varzesh",
       "varzishtv",
       "persiana",
