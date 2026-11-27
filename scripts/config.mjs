@@ -79,7 +79,7 @@ export const NEWS = {
 
 // ---------- ترجمه‌ی کپشن اخبار با Gemini ----------
 export const GEMINI = {
-  enabled: true,
+  enabled: falss,
   // به ترتیب امتحان می‌شوند. نام‌های معتبر را از خروجی check-api بردارید.
   models: ['gemini-3.6-flash', 'gemini-3.5-flash-lite'],
   maxCallsPerDay: 60,        // سقف احتیاطی (ما معمولاً کمتر از ۳۰ مصرف می‌کنیم)
