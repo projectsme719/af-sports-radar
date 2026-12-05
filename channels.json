@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T05:32:21.035Z",
+  "updated": "2026-12-05T14:59:27.906Z",
   "categories": [
     {
       "id": "main",
@@ -106,6 +106,11 @@
           "key": "swerve_combat",
           "name": "Swerve Combat",
           "url": "https://linear-253.frequency.stream/mt/roku/253/hls/master/playlist.m3u8"
+        },
+        {
+          "key": "tvs_boxing",
+          "name": "TVS Boxing",
+          "url": "https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8"
         }
       ]
     },
