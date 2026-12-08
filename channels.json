@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T18:04:01.646Z",
+  "updated": "2026-12-08T09:17:50.542Z",
   "categories": [
     {
       "id": "main",
@@ -118,6 +118,11 @@
       "id": "leagues",
       "title": "🏆 لیگ‌ها",
       "channels": [
+        {
+          "key": "radio_tv_serie_a",
+          "name": "Radio TV Serie A",
+          "url": "https://tinyurl.com/RadioTVSerieA"
+        },
         {
           "key": "strongman_champions_league",
           "name": "Strongman Champions League",
