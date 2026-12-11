@@ -1,8 +1,0 @@
-{
-  "name": "af-sports-radar",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "sync": "node scripts/sync.mjs"
-  }
-}
