@@ -2,7 +2,7 @@ name: Sync AF Sports & IPTV
 
 on:
   schedule:
-    - cron: "0 */2 * * *" # هر ۲ ساعت یک‌بار
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       force_notify:
@@ -16,15 +16,13 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "sync-af-sports"
   cancel-in-progress: false
 
 jobs:
-  sync:
+  sync-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -56,30 +54,9 @@ jobs:
             git push
           fi
 
-  deploy:
-    needs: sync
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout latest main
-        uses: actions/checkout@v4
-
-      - name: Verify public directory
-        run: |
-          test -f public/index.html
-          test -f public/schedule.json
-          ls -la public
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+      - name: Deploy public to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: ./public
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          keep_files: false
