@@ -75,7 +75,7 @@ async function fetchGoogleNewsEvents() {
         if (title) results.push({ title, link, pubDate });
       }
     } catch {
-      // ادامه با سایر فیدهای گوگل
+      // ادامه با سایر فیدها
     }
   }
   const seen = new Set();
@@ -122,7 +122,6 @@ function matchAllChannels(broadcasters, sportsChannels) {
     return activeHints.some((h) => name.includes(h));
   });
 
-  // جلوگیری از حجیم شدن بیش از حد در صورت تطابق عمومی
   return matched.slice(0, 25);
 }
 
@@ -179,7 +178,15 @@ async function main() {
     if (Array.isArray(ai?.events)) parsedEvents = ai.events;
   }
 
-  // ادغام با تاریخچه قبلی تا رویدادهای ثبت‌شده پیش‌رو حفظ شوند
+  // Fallback امن اگر Gemini چیزی نداد
+  if (parsedEvents.length === 0 && rawNews.length > 0) {
+    parsedEvents = rawNews.slice(0, 5).map((n) => ({
+      title: n.title,
+      start_iso: "",
+      broadcasters: []
+    }));
+  }
+
   const outPath = path.join("public", "schedule.json");
   let previousEvents = [];
   if (fs.existsSync(outPath)) {
@@ -211,27 +218,37 @@ async function main() {
     });
   }
 
-  const events = [...mergedMap.values()]
-    .filter((e) => e.status !== "finished")
-    .slice(0, 20);
+  let events = [...mergedMap.values()].filter((e) => e.status !== "finished").slice(0, 20);
+  if (events.length === 0 && previousEvents.length > 0) {
+    events = previousEvents.slice(0, 10);
+  }
 
   const output = {
     updated_at_utc: new Date(nowMs).toISOString(),
     updated_at_kabul: formatKabul(new Date(nowMs).toISOString()),
     total_sports_channels: sportsChannels.length,
+    news_fetched: rawNews.length,
     events
   };
+
+  console.log(
+    JSON.stringify({
+      news_fetched: rawNews.length,
+      gemini_keys_count: KEYS.length,
+      events_count: events.length,
+      live_count: events.filter((e) => e.status === "live").length
+    })
+  );
 
   fs.mkdirSync("public", { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2));
 
-  // ارسال فقط وقتی رویداد زنده (live) وجود داشته باشد یا FORCE_NOTIFY=true باشد
   const liveEvents = events.filter((e) => e.status === "live");
   const notifyList = liveEvents.length ? liveEvents : (FORCE_NOTIFY ? events.slice(0, 3) : []);
 
   if (BOT_TOKEN && CHANNEL_ID && notifyList.length > 0) {
     const lines = [
-      `📡 پخش زنده رادار ورزش افغانستان`,
+      `📡 رادار ورزش افغانستان`,
       `🕒 کابل: ${output.updated_at_kabul}`,
       ``
     ];
