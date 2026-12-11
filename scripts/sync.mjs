@@ -117,12 +117,12 @@ function matchAllChannels(broadcasters, sportsChannels) {
   const fallbackHints = ["sport", "espn", "willow", "ten", "star", "bein", "dazn", "sky", "fox", "tnt"];
   const activeHints = hints.length ? hints : fallbackHints;
 
-  const matched = sportsChannels.filter((ch) => {
-    const name = ch.name.toLowerCase();
-    return activeHints.some((h) => name.includes(h));
-  });
-
-  return matched.slice(0, 25);
+  return sportsChannels
+    .filter((ch) => {
+      const name = ch.name.toLowerCase();
+      return activeHints.some((h) => name.includes(h));
+    })
+    .slice(0, 25);
 }
 
 function computeStatus(startIso, nowMs) {
@@ -178,7 +178,6 @@ async function main() {
     if (Array.isArray(ai?.events)) parsedEvents = ai.events;
   }
 
-  // Fallback امن اگر Gemini چیزی نداد
   if (parsedEvents.length === 0 && rawNews.length > 0) {
     parsedEvents = rawNews.slice(0, 5).map((n) => ({
       title: n.title,
@@ -223,12 +222,55 @@ async function main() {
     events = previousEvents.slice(0, 10);
   }
 
+  const leagueHints = [
+    { league: "Premier League", keys: ["premier", "epl", "sky sports", "tnt"] },
+    { league: "La Liga", keys: ["laliga", "la liga", "movistar", "bein"] },
+    { league: "Bundesliga", keys: ["bundesliga", "sky", "dazn"] },
+    { league: "Serie A", keys: ["serie a", "dazn", "sky"] },
+    { league: "Ligue 1", keys: ["ligue 1", "bein", "dazn"] },
+    { league: "Champions League", keys: ["champions", "ucl", "bein", "tnt"] }
+  ];
+
+  const european_leagues = leagueHints.map(({ league, keys }) => ({
+    title: `پخش ${league}`,
+    league,
+    status: "live",
+    kabul_time: "به‌روزرسانی خودکار",
+    channels: sportsChannels
+      .filter((ch) => keys.some((k) => ch.name.toLowerCase().includes(k)))
+      .slice(0, 8)
+  }));
+
+  const combatChannels = sportsChannels
+    .filter((ch) =>
+      ["ufc", "mma", "fight", "combat", "box", "one", "dazn"].some((k) =>
+        ch.name.toLowerCase().includes(k)
+      )
+    )
+    .slice(0, 12);
+
+  const combat_events = [
+    {
+      title: "مبارزات مهم رزمی جهان (ONE / UFC / Boxing)",
+      status: "live",
+      kabul_time: "برنامه‌ریزی جهانی",
+      channels: combatChannels
+    }
+  ];
+
   const output = {
     updated_at_utc: new Date(nowMs).toISOString(),
     updated_at_kabul: formatKabul(new Date(nowMs).toISOString()),
     total_sports_channels: sportsChannels.length,
     news_fetched: rawNews.length,
-    events
+    events,
+    news: rawNews.map((n) => ({
+      title: n.title,
+      link: n.link,
+      kabul_time: n.pubDate || ""
+    })),
+    european_leagues,
+    combat_events
   };
 
   console.log(
