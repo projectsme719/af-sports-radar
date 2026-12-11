@@ -4,16 +4,11 @@ import path from "path";
 const M3U_URL = "https://iptv-org.github.io/iptv/categories/sports.m3u";
 const CHANNELS_API = "https://iptv-org.github.io/api/channels.json";
 
-const RSS_FEEDS = [
-  "https://www.espn.com/espn/rss/news",
-  "https://feeds.bbci.co.uk/sport/rss.xml",
-  "https://www.onefc.com/feed/"
-];
-
-const KEYWORDS = [
-  "afghan", "afghanistan", "rashid", "nabi", "rahmanullah", "gurbaz",
-  "one championship", "mma", "ufc", "futsal", "volleyball", "cricket",
-  "افغان", "افغانستان"
+const GOOGLE_NEWS_FEEDS = [
+  "https://news.google.com/rss/search?q=Afghanistan+cricket+match+OR+fight+OR+ONE+Championship+OR+futsal&hl=en-US&gl=US&ceid=US:en",
+  "https://news.google.com/rss/search?q=Rashid+Khan+OR+Rahmanullah+Gurbaz+OR+Afghanistan+national+sports&hl=en-US&gl=US&ceid=US:en",
+  "https://news.google.com/rss/search?q=%D9%88%D8%B1%D8%B2%D8%B4+%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86+OR+%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D9%87+OR+%D9%85%D8%A8%D8%A7%D8%B1%D8%B2%D9%87&hl=fa&gl=AF&ceid=AF:fa",
+  "https://news.google.com/rss/search?q=%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86+%D9%84%D9%88%D8%A8%D9%87+OR+%D8%B3%D8%A7%D9%84%DB%8C%D8%A7%D9%84&hl=ps&gl=AF&ceid=AF:ps"
 ];
 
 const KEYS = (process.env.GEMINI_API_KEYS || "")
@@ -23,6 +18,7 @@ const KEYS = (process.env.GEMINI_API_KEYS || "")
 
 const BOT_TOKEN = process.env.BOT_TOKEN || "";
 const CHANNEL_ID = process.env.CHANNEL_ID || "";
+const FORCE_NOTIFY = process.env.FORCE_NOTIFY === "true";
 
 function parseM3U(text) {
   const lines = text.split("\n");
@@ -49,38 +45,54 @@ function parseM3U(text) {
   return list;
 }
 
-async function fetchRssTitles() {
-  const titles = [];
-  for (const feed of RSS_FEEDS) {
+function decodeXml(str) {
+  return str
+    .replace(/<!\[CDATA\[|\]\]>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+}
+
+async function fetchGoogleNewsEvents() {
+  const results = [];
+  for (const url of GOOGLE_NEWS_FEEDS) {
     try {
-      const res = await fetch(feed, { signal: AbortSignal.timeout(10000) });
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0" },
+        signal: AbortSignal.timeout(12000)
+      });
       if (!res.ok) continue;
       const xml = await res.text();
-      const matches = [...xml.matchAll(/<title><!\[CDATA\[(.*?)\]\]>|<title>(.*?)<\/title>/g)];
-      for (const m of matches) {
-        const t = (m[1] || m[2] || "").trim();
-        if (t && !t.toLowerCase().includes("rss") && !t.toLowerCase().includes("espn")) {
-          titles.push(t);
-        }
+      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+      for (const m of items.slice(0, 12)) {
+        const block = m[1];
+        const title = decodeXml((block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+        const link = decodeXml((block.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+        const pubDate = decodeXml((block.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "");
+        if (title) results.push({ title, link, pubDate });
       }
     } catch {
-      // ادامه با سایر فیدها
+      // ادامه با سایر فیدهای گوگل
     }
   }
-  const unique = [...new Set(titles)];
-  const matched = unique.filter((t) =>
-    KEYWORDS.some((k) => t.toLowerCase().includes(k))
-  );
-  return matched.length ? matched.slice(0, 20) : unique.slice(0, 8);
+  const seen = new Set();
+  return results.filter((r) => {
+    const k = r.title.toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).slice(0, 20);
 }
 
 async function callGeminiWithRotation(prompt) {
   if (!KEYS.length) return null;
-  for (let i = 0; i < KEYS.length; i++) {
-    const key = KEYS[i];
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
+  for (const key of KEYS) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
     try {
-      const res = await fetch(url, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -91,8 +103,8 @@ async function callGeminiWithRotation(prompt) {
       if (res.status === 429 || res.status === 403) continue;
       if (!res.ok) continue;
       const data = await res.json();
-      const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (txt) return JSON.parse(txt);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) return JSON.parse(text);
     } catch {
       // کلید بعدی
     }
@@ -100,12 +112,39 @@ async function callGeminiWithRotation(prompt) {
   return null;
 }
 
-function toKabulTime(iso) {
+function matchAllChannels(broadcasters, sportsChannels) {
+  const hints = (broadcasters || []).map((b) => b.toLowerCase().trim()).filter(Boolean);
+  const fallbackHints = ["sport", "espn", "willow", "ten", "star", "bein", "dazn", "sky", "fox", "tnt"];
+  const activeHints = hints.length ? hints : fallbackHints;
+
+  const matched = sportsChannels.filter((ch) => {
+    const name = ch.name.toLowerCase();
+    return activeHints.some((h) => name.includes(h));
+  });
+
+  // جلوگیری از حجیم شدن بیش از حد در صورت تطابق عمومی
+  return matched.slice(0, 25);
+}
+
+function computeStatus(startIso, nowMs) {
+  if (!startIso) return "upcoming";
+  const t = Date.parse(startIso);
+  if (Number.isNaN(t)) return "upcoming";
+  const diffMin = (nowMs - t) / 60000;
+  if (diffMin >= -15 && diffMin <= 240) return "live";
+  if (diffMin < -15) return "upcoming";
+  return "finished";
+}
+
+function formatKabul(iso) {
+  if (!iso) return "نامشخص";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "نامشخص";
   return new Intl.DateTimeFormat("fa-AF", {
     timeZone: "Asia/Kabul",
-    dateStyle: "short",
+    dateStyle: "medium",
     timeStyle: "short"
-  }).format(new Date(iso));
+  }).format(d);
 }
 
 async function main() {
@@ -123,51 +162,92 @@ async function main() {
     };
   });
 
-  const headlines = await fetchRssTitles();
-  const sampleChannels = sportsChannels.slice(0, 60).map((c) => ({
-    name: c.name,
-    country: c.country,
-    url: c.url
-  }));
+  const rawNews = await fetchGoogleNewsEvents();
+  let parsedEvents = [];
 
-  const prompt = `
-تیترهای ورزشی زیر را بررسی کن و حداکثر 8 مورد مهم (اولویت با افغانستان/ورزشکاران افغان) را به فارسی خلاصه کن و برای هر کدام یک کانال پیشنهادی از لیست بده.
-خروجی دقیقاً JSON با کلید "items": [{"title":"","kabul_time":"","channel":"","url":""}] باشد.
-تیترها: ${JSON.stringify(headlines)}
-کانال‌ها: ${JSON.stringify(sampleChannels)}
+  if (rawNews.length > 0) {
+    const prompt = `
+از تیترهای گوگل زیر فقط مسابقات، مبارزات یا رویدادهای ورزشی مرتبط با افغانستان (یا ورزشکاران افغان) را استخراج کن.
+برای هر رویداد:
+- title: عنوان کوتاه به فارسی
+- start_iso: زمان شروع تقریبی یا دقیق به ISO-8601 (در صورت نامشخص بودن، رشته خالی "")
+- broadcasters: آرایه‌ای از نام شبکه‌های احتمالی پخش‌کننده (مثلاً ["Willow", "ESPN", "PTV", "ONE"])
+خروجی دقیقاً JSON با کلید "events" باشد.
+داده: ${JSON.stringify(rawNews)}
 `;
+    const ai = await callGeminiWithRotation(prompt);
+    if (Array.isArray(ai?.events)) parsedEvents = ai.events;
+  }
 
-  const aiResult = await callGeminiWithRotation(prompt);
-  const nowIso = new Date().toISOString();
+  // ادغام با تاریخچه قبلی تا رویدادهای ثبت‌شده پیش‌رو حفظ شوند
+  const outPath = path.join("public", "schedule.json");
+  let previousEvents = [];
+  if (fs.existsSync(outPath)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(outPath, "utf8"));
+      previousEvents = Array.isArray(prev.events) ? prev.events : [];
+    } catch {
+      previousEvents = [];
+    }
+  }
+
+  const nowMs = Date.now();
+  const mergedMap = new Map();
+
+  for (const ev of [...previousEvents, ...parsedEvents]) {
+    const key = (ev.title || "").trim().toLowerCase();
+    if (!key) continue;
+    const broadcasters = Array.isArray(ev.broadcasters) ? ev.broadcasters : [];
+    const matchedChannels = matchAllChannels(broadcasters, sportsChannels);
+    const status = computeStatus(ev.start_iso, nowMs);
+
+    mergedMap.set(key, {
+      title: ev.title.trim(),
+      start_iso: ev.start_iso || "",
+      kabul_time: formatKabul(ev.start_iso),
+      broadcasters,
+      status,
+      channels: matchedChannels.length ? matchedChannels : (ev.channels || [])
+    });
+  }
+
+  const events = [...mergedMap.values()]
+    .filter((e) => e.status !== "finished")
+    .slice(0, 20);
 
   const output = {
-    updated_at_utc: nowIso,
-    updated_at_kabul: toKabulTime(nowIso),
+    updated_at_utc: new Date(nowMs).toISOString(),
+    updated_at_kabul: formatKabul(new Date(nowMs).toISOString()),
     total_sports_channels: sportsChannels.length,
-    headlines_checked: headlines.length,
-    events: Array.isArray(aiResult?.items) ? aiResult.items : [],
-    channels: sportsChannels.slice(0, 250)
+    events
   };
 
   fs.mkdirSync("public", { recursive: true });
-  fs.writeFileSync(path.join("public", "schedule.json"), JSON.stringify(output, null, 2));
+  fs.writeFileSync(outPath, JSON.stringify(output, null, 2));
 
-  if (BOT_TOKEN && CHANNEL_ID) {
+  // ارسال فقط وقتی رویداد زنده (live) وجود داشته باشد یا FORCE_NOTIFY=true باشد
+  const liveEvents = events.filter((e) => e.status === "live");
+  const notifyList = liveEvents.length ? liveEvents : (FORCE_NOTIFY ? events.slice(0, 3) : []);
+
+  if (BOT_TOKEN && CHANNEL_ID && notifyList.length > 0) {
     const lines = [
-      `🏅 آپدیت رادار ورزش افغانستان`,
+      `📡 پخش زنده رادار ورزش افغانستان`,
       `🕒 کابل: ${output.updated_at_kabul}`,
-      `📺 کانال‌های ورزشی: ${output.total_sports_channels}`,
       ``
     ];
-    for (const ev of output.events.slice(0, 5)) {
-      lines.push(`• ${ev.title} (${ev.channel || "عمومی"})`);
+    for (const ev of notifyList) {
+      lines.push(`🏅 ${ev.title} (${ev.kabul_time})`);
+      for (const ch of (ev.channels || []).slice(0, 6)) {
+        lines.push(`  • ${ch.name}: ${ch.url}`);
+      }
     }
-    const msg = lines.join("\n").slice(0, 3900);
-
     await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: CHANNEL_ID, text: msg })
+      body: JSON.stringify({
+        chat_id: CHANNEL_ID,
+        text: lines.join("\n").slice(0, 3900)
+      })
     });
   }
 }
