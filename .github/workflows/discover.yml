@@ -13,7 +13,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: python scripts/discover.py
         env:
-          GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
       - run: |
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
