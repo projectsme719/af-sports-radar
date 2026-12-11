@@ -1,6 +1,928 @@
 {
-  "updated_at_utc": "2026-12-11T18:35:16.424Z",
-  "updated_at_kabul": "۲۰ قوس ۱۴۰۵، ۲۳:۰۵",
+  "updated_at_utc": "2026-12-11T18:42:02.892Z",
+  "updated_at_kabul": "۲۰ قوس ۱۴۰۵، ۲۳:۱۲",
   "total_sports_channels": 506,
-  "events": []
+  "news_fetched": 20,
+  "events": [
+    {
+      "title": "Amo Sharks win third straight Shpageeza Cricket League title - thekabultribune.com",
+      "start_iso": "",
+      "kabul_time": "نامشخص",
+      "broadcasters": [],
+      "status": "upcoming",
+      "channels": [
+        {
+          "name": "5Sport 4K (1080p)",
+          "logo": "https://i.imgur.com/Msfhpqd.png",
+          "tvgId": "5Sport4K.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Sport",
+          "logo": "https://i.imgur.com/dRVsB89.png",
+          "tvgId": "5Sport.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Stars (1080p)",
+          "logo": "https://i.imgur.com/IQtAKIa.png",
+          "tvgId": "5Stars.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "ACI Sport TV SD (1080p)",
+          "logo": "https://i.imgur.com/U8cHMOt.png",
+          "tvgId": "ACISportTV.it@SD",
+          "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Africa 24 Sport (1080p)",
+          "logo": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1",
+          "tvgId": "Africa24Sport.fr@SD",
+          "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Al Iraqia Sport (720p)",
+          "logo": "https://i.imgur.com/DrrlxTO.png",
+          "tvgId": "AlIraqiaSport.iq@SD",
+          "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Alfa Sport (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/vhMPYIW.png",
+          "tvgId": "AlfaSport.cy@SD",
+          "url": "https://dev.aftermind.xyz/edge-hls/unitrust/alfasports/index.m3u8?token=8TXWzhY3h6jrzqEqx",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaPlay Events (576p) [Not 24/7]",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/8/87/Antena_Play_symbol_white_2022.svg/revision/latest/scale-to-width-down/1000?cb=20251128201145",
+          "tvgId": "AntenaPlayEvents.ro@SD",
+          "url": "https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaSport",
+          "logo": "https://cdn.as.ro/wp-content/themes/antenasport/images/icons-as/as.svg",
+          "tvgId": "AntenaSport.ro@SD",
+          "url": "https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 1",
+          "logo": "https://i.imgur.com/2qf67zW.png",
+          "tvgId": "ArenaSport1.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport 1 Premium",
+          "logo": "https://i.imgur.com/csv6YsL.png",
+          "tvgId": "ArenaSport1Premium.si@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 2",
+          "logo": "https://i.imgur.com/Yq3Jf19.png",
+          "tvgId": "ArenaSport2.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M1",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+          "tvgId": "ArenaSportPremiumM1.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M2",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+          "tvgId": "ArenaSportPremiumM2.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M3",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m3.png",
+          "tvgId": "ArenaSportPremiumM3.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqSVr5S9_a_TNo_sg7gE1yvH",
+          "country": "INT"
+        },
+        {
+          "name": "AS3 Sport TV (1080p)",
+          "logo": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg",
+          "tvgId": "AS3SportTV.ve@SD",
+          "url": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Astrahan.Ru Sport (720p)",
+          "logo": "https://i.imgur.com/BKaEtqL.png",
+          "tvgId": "AstrahanRuSport.ru@SD",
+          "url": "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Awapa Sports TV (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/MNw5cJH.jpg",
+          "tvgId": "AwapaSportsTV.sv@SD",
+          "url": "https://mgv-awapa.akamaized.net/hls/live/2104282/MGV_CHANNEL15/master.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AyM Sports (1080p)",
+          "logo": "https://i.imgur.com/yu3Bpbd.png",
+          "tvgId": "AyMSports.mx@SD",
+          "url": "http://168.196.127.137:6001/play/a06v/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 1 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/fBpLsbC.png",
+          "tvgId": "BahrainSports1.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 2 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/ZkuZmIo.png",
+          "tvgId": "BahrainSports2.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Band Sports (1080p)",
+          "logo": "https://i.imgur.com/EuPvzJe.png",
+          "tvgId": "BandSports.br@SD",
+          "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 France (720p)",
+          "logo": "https://i.imgur.com/Vtk2cGI.png",
+          "tvgId": "beINSports1.qa@France",
+          "url": "http://92.118.39.47:8081/bein1fr/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 Turk (1080p)",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+          "tvgId": "beINSports1Turk.tr@SD",
+          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports English 1 (576p)",
+          "logo": "https://i.imgur.com/uqVwDrB.png",
+          "tvgId": "beINSportsEnglish1.qa@SD",
+          "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+          "country": "INT"
+        }
+      ]
+    },
+    {
+      "title": "Rashid Khan seeks more Test opportunities for Afghanistan against established teams - Sportstar",
+      "start_iso": "",
+      "kabul_time": "نامشخص",
+      "broadcasters": [],
+      "status": "upcoming",
+      "channels": [
+        {
+          "name": "5Sport 4K (1080p)",
+          "logo": "https://i.imgur.com/Msfhpqd.png",
+          "tvgId": "5Sport4K.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Sport",
+          "logo": "https://i.imgur.com/dRVsB89.png",
+          "tvgId": "5Sport.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Stars (1080p)",
+          "logo": "https://i.imgur.com/IQtAKIa.png",
+          "tvgId": "5Stars.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "ACI Sport TV SD (1080p)",
+          "logo": "https://i.imgur.com/U8cHMOt.png",
+          "tvgId": "ACISportTV.it@SD",
+          "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Africa 24 Sport (1080p)",
+          "logo": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1",
+          "tvgId": "Africa24Sport.fr@SD",
+          "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Al Iraqia Sport (720p)",
+          "logo": "https://i.imgur.com/DrrlxTO.png",
+          "tvgId": "AlIraqiaSport.iq@SD",
+          "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Alfa Sport (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/vhMPYIW.png",
+          "tvgId": "AlfaSport.cy@SD",
+          "url": "https://dev.aftermind.xyz/edge-hls/unitrust/alfasports/index.m3u8?token=8TXWzhY3h6jrzqEqx",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaPlay Events (576p) [Not 24/7]",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/8/87/Antena_Play_symbol_white_2022.svg/revision/latest/scale-to-width-down/1000?cb=20251128201145",
+          "tvgId": "AntenaPlayEvents.ro@SD",
+          "url": "https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaSport",
+          "logo": "https://cdn.as.ro/wp-content/themes/antenasport/images/icons-as/as.svg",
+          "tvgId": "AntenaSport.ro@SD",
+          "url": "https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 1",
+          "logo": "https://i.imgur.com/2qf67zW.png",
+          "tvgId": "ArenaSport1.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport 1 Premium",
+          "logo": "https://i.imgur.com/csv6YsL.png",
+          "tvgId": "ArenaSport1Premium.si@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 2",
+          "logo": "https://i.imgur.com/Yq3Jf19.png",
+          "tvgId": "ArenaSport2.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M1",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+          "tvgId": "ArenaSportPremiumM1.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M2",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+          "tvgId": "ArenaSportPremiumM2.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M3",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m3.png",
+          "tvgId": "ArenaSportPremiumM3.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqSVr5S9_a_TNo_sg7gE1yvH",
+          "country": "INT"
+        },
+        {
+          "name": "AS3 Sport TV (1080p)",
+          "logo": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg",
+          "tvgId": "AS3SportTV.ve@SD",
+          "url": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Astrahan.Ru Sport (720p)",
+          "logo": "https://i.imgur.com/BKaEtqL.png",
+          "tvgId": "AstrahanRuSport.ru@SD",
+          "url": "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Awapa Sports TV (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/MNw5cJH.jpg",
+          "tvgId": "AwapaSportsTV.sv@SD",
+          "url": "https://mgv-awapa.akamaized.net/hls/live/2104282/MGV_CHANNEL15/master.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AyM Sports (1080p)",
+          "logo": "https://i.imgur.com/yu3Bpbd.png",
+          "tvgId": "AyMSports.mx@SD",
+          "url": "http://168.196.127.137:6001/play/a06v/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 1 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/fBpLsbC.png",
+          "tvgId": "BahrainSports1.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 2 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/ZkuZmIo.png",
+          "tvgId": "BahrainSports2.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Band Sports (1080p)",
+          "logo": "https://i.imgur.com/EuPvzJe.png",
+          "tvgId": "BandSports.br@SD",
+          "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 France (720p)",
+          "logo": "https://i.imgur.com/Vtk2cGI.png",
+          "tvgId": "beINSports1.qa@France",
+          "url": "http://92.118.39.47:8081/bein1fr/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 Turk (1080p)",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+          "tvgId": "beINSports1Turk.tr@SD",
+          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports English 1 (576p)",
+          "logo": "https://i.imgur.com/uqVwDrB.png",
+          "tvgId": "beINSportsEnglish1.qa@SD",
+          "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+          "country": "INT"
+        }
+      ]
+    },
+    {
+      "title": "Cricket Photos - AFG vs KENYA, 56th Match Pictures - Cricinfo",
+      "start_iso": "",
+      "kabul_time": "نامشخص",
+      "broadcasters": [],
+      "status": "upcoming",
+      "channels": [
+        {
+          "name": "5Sport 4K (1080p)",
+          "logo": "https://i.imgur.com/Msfhpqd.png",
+          "tvgId": "5Sport4K.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Sport",
+          "logo": "https://i.imgur.com/dRVsB89.png",
+          "tvgId": "5Sport.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Stars (1080p)",
+          "logo": "https://i.imgur.com/IQtAKIa.png",
+          "tvgId": "5Stars.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "ACI Sport TV SD (1080p)",
+          "logo": "https://i.imgur.com/U8cHMOt.png",
+          "tvgId": "ACISportTV.it@SD",
+          "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Africa 24 Sport (1080p)",
+          "logo": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1",
+          "tvgId": "Africa24Sport.fr@SD",
+          "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Al Iraqia Sport (720p)",
+          "logo": "https://i.imgur.com/DrrlxTO.png",
+          "tvgId": "AlIraqiaSport.iq@SD",
+          "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Alfa Sport (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/vhMPYIW.png",
+          "tvgId": "AlfaSport.cy@SD",
+          "url": "https://dev.aftermind.xyz/edge-hls/unitrust/alfasports/index.m3u8?token=8TXWzhY3h6jrzqEqx",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaPlay Events (576p) [Not 24/7]",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/8/87/Antena_Play_symbol_white_2022.svg/revision/latest/scale-to-width-down/1000?cb=20251128201145",
+          "tvgId": "AntenaPlayEvents.ro@SD",
+          "url": "https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaSport",
+          "logo": "https://cdn.as.ro/wp-content/themes/antenasport/images/icons-as/as.svg",
+          "tvgId": "AntenaSport.ro@SD",
+          "url": "https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 1",
+          "logo": "https://i.imgur.com/2qf67zW.png",
+          "tvgId": "ArenaSport1.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport 1 Premium",
+          "logo": "https://i.imgur.com/csv6YsL.png",
+          "tvgId": "ArenaSport1Premium.si@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 2",
+          "logo": "https://i.imgur.com/Yq3Jf19.png",
+          "tvgId": "ArenaSport2.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M1",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+          "tvgId": "ArenaSportPremiumM1.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M2",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+          "tvgId": "ArenaSportPremiumM2.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M3",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m3.png",
+          "tvgId": "ArenaSportPremiumM3.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqSVr5S9_a_TNo_sg7gE1yvH",
+          "country": "INT"
+        },
+        {
+          "name": "AS3 Sport TV (1080p)",
+          "logo": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg",
+          "tvgId": "AS3SportTV.ve@SD",
+          "url": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Astrahan.Ru Sport (720p)",
+          "logo": "https://i.imgur.com/BKaEtqL.png",
+          "tvgId": "AstrahanRuSport.ru@SD",
+          "url": "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Awapa Sports TV (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/MNw5cJH.jpg",
+          "tvgId": "AwapaSportsTV.sv@SD",
+          "url": "https://mgv-awapa.akamaized.net/hls/live/2104282/MGV_CHANNEL15/master.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AyM Sports (1080p)",
+          "logo": "https://i.imgur.com/yu3Bpbd.png",
+          "tvgId": "AyMSports.mx@SD",
+          "url": "http://168.196.127.137:6001/play/a06v/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 1 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/fBpLsbC.png",
+          "tvgId": "BahrainSports1.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 2 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/ZkuZmIo.png",
+          "tvgId": "BahrainSports2.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Band Sports (1080p)",
+          "logo": "https://i.imgur.com/EuPvzJe.png",
+          "tvgId": "BandSports.br@SD",
+          "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 France (720p)",
+          "logo": "https://i.imgur.com/Vtk2cGI.png",
+          "tvgId": "beINSports1.qa@France",
+          "url": "http://92.118.39.47:8081/bein1fr/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 Turk (1080p)",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+          "tvgId": "beINSports1Turk.tr@SD",
+          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports English 1 (576p)",
+          "logo": "https://i.imgur.com/uqVwDrB.png",
+          "tvgId": "beINSportsEnglish1.qa@SD",
+          "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+          "country": "INT"
+        }
+      ]
+    },
+    {
+      "title": "Explained: Why India's one-off Test against Afghanistan carries no WTC points - The Times of India",
+      "start_iso": "",
+      "kabul_time": "نامشخص",
+      "broadcasters": [],
+      "status": "upcoming",
+      "channels": [
+        {
+          "name": "5Sport 4K (1080p)",
+          "logo": "https://i.imgur.com/Msfhpqd.png",
+          "tvgId": "5Sport4K.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Sport",
+          "logo": "https://i.imgur.com/dRVsB89.png",
+          "tvgId": "5Sport.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Stars (1080p)",
+          "logo": "https://i.imgur.com/IQtAKIa.png",
+          "tvgId": "5Stars.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "ACI Sport TV SD (1080p)",
+          "logo": "https://i.imgur.com/U8cHMOt.png",
+          "tvgId": "ACISportTV.it@SD",
+          "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Africa 24 Sport (1080p)",
+          "logo": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1",
+          "tvgId": "Africa24Sport.fr@SD",
+          "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Al Iraqia Sport (720p)",
+          "logo": "https://i.imgur.com/DrrlxTO.png",
+          "tvgId": "AlIraqiaSport.iq@SD",
+          "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Alfa Sport (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/vhMPYIW.png",
+          "tvgId": "AlfaSport.cy@SD",
+          "url": "https://dev.aftermind.xyz/edge-hls/unitrust/alfasports/index.m3u8?token=8TXWzhY3h6jrzqEqx",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaPlay Events (576p) [Not 24/7]",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/8/87/Antena_Play_symbol_white_2022.svg/revision/latest/scale-to-width-down/1000?cb=20251128201145",
+          "tvgId": "AntenaPlayEvents.ro@SD",
+          "url": "https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaSport",
+          "logo": "https://cdn.as.ro/wp-content/themes/antenasport/images/icons-as/as.svg",
+          "tvgId": "AntenaSport.ro@SD",
+          "url": "https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 1",
+          "logo": "https://i.imgur.com/2qf67zW.png",
+          "tvgId": "ArenaSport1.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport 1 Premium",
+          "logo": "https://i.imgur.com/csv6YsL.png",
+          "tvgId": "ArenaSport1Premium.si@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 2",
+          "logo": "https://i.imgur.com/Yq3Jf19.png",
+          "tvgId": "ArenaSport2.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M1",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+          "tvgId": "ArenaSportPremiumM1.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M2",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+          "tvgId": "ArenaSportPremiumM2.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M3",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m3.png",
+          "tvgId": "ArenaSportPremiumM3.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqSVr5S9_a_TNo_sg7gE1yvH",
+          "country": "INT"
+        },
+        {
+          "name": "AS3 Sport TV (1080p)",
+          "logo": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg",
+          "tvgId": "AS3SportTV.ve@SD",
+          "url": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Astrahan.Ru Sport (720p)",
+          "logo": "https://i.imgur.com/BKaEtqL.png",
+          "tvgId": "AstrahanRuSport.ru@SD",
+          "url": "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Awapa Sports TV (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/MNw5cJH.jpg",
+          "tvgId": "AwapaSportsTV.sv@SD",
+          "url": "https://mgv-awapa.akamaized.net/hls/live/2104282/MGV_CHANNEL15/master.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AyM Sports (1080p)",
+          "logo": "https://i.imgur.com/yu3Bpbd.png",
+          "tvgId": "AyMSports.mx@SD",
+          "url": "http://168.196.127.137:6001/play/a06v/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 1 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/fBpLsbC.png",
+          "tvgId": "BahrainSports1.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 2 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/ZkuZmIo.png",
+          "tvgId": "BahrainSports2.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Band Sports (1080p)",
+          "logo": "https://i.imgur.com/EuPvzJe.png",
+          "tvgId": "BandSports.br@SD",
+          "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 France (720p)",
+          "logo": "https://i.imgur.com/Vtk2cGI.png",
+          "tvgId": "beINSports1.qa@France",
+          "url": "http://92.118.39.47:8081/bein1fr/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 Turk (1080p)",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+          "tvgId": "beINSports1Turk.tr@SD",
+          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports English 1 (576p)",
+          "logo": "https://i.imgur.com/uqVwDrB.png",
+          "tvgId": "beINSportsEnglish1.qa@SD",
+          "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+          "country": "INT"
+        }
+      ]
+    },
+    {
+      "title": "Afghanistan announce squad for upcoming India series - ICC",
+      "start_iso": "",
+      "kabul_time": "نامشخص",
+      "broadcasters": [],
+      "status": "upcoming",
+      "channels": [
+        {
+          "name": "5Sport 4K (1080p)",
+          "logo": "https://i.imgur.com/Msfhpqd.png",
+          "tvgId": "5Sport4K.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Sport",
+          "logo": "https://i.imgur.com/dRVsB89.png",
+          "tvgId": "5Sport.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "5Stars (1080p)",
+          "logo": "https://i.imgur.com/IQtAKIa.png",
+          "tvgId": "5Stars.il@SD",
+          "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "ACI Sport TV SD (1080p)",
+          "logo": "https://i.imgur.com/U8cHMOt.png",
+          "tvgId": "ACISportTV.it@SD",
+          "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Africa 24 Sport (1080p)",
+          "logo": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1",
+          "tvgId": "Africa24Sport.fr@SD",
+          "url": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Al Iraqia Sport (720p)",
+          "logo": "https://i.imgur.com/DrrlxTO.png",
+          "tvgId": "AlIraqiaSport.iq@SD",
+          "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Alfa Sport (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/vhMPYIW.png",
+          "tvgId": "AlfaSport.cy@SD",
+          "url": "https://dev.aftermind.xyz/edge-hls/unitrust/alfasports/index.m3u8?token=8TXWzhY3h6jrzqEqx",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaPlay Events (576p) [Not 24/7]",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/8/87/Antena_Play_symbol_white_2022.svg/revision/latest/scale-to-width-down/1000?cb=20251128201145",
+          "tvgId": "AntenaPlayEvents.ro@SD",
+          "url": "https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AntenaSport",
+          "logo": "https://cdn.as.ro/wp-content/themes/antenasport/images/icons-as/as.svg",
+          "tvgId": "AntenaSport.ro@SD",
+          "url": "https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 1",
+          "logo": "https://i.imgur.com/2qf67zW.png",
+          "tvgId": "ArenaSport1.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport 1 Premium",
+          "logo": "https://i.imgur.com/csv6YsL.png",
+          "tvgId": "ArenaSport1Premium.si@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+          "country": "INT"
+        },
+        {
+          "name": "like Gecko) Chrome/149.0.0.0 Safari/537.3\" group-title=\"Sports\",Arena Sport 2",
+          "logo": "https://i.imgur.com/Yq3Jf19.png",
+          "tvgId": "ArenaSport2.sk@SD",
+          "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M1",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+          "tvgId": "ArenaSportPremiumM1.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M2",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+          "tvgId": "ArenaSportPremiumM2.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
+          "country": "INT"
+        },
+        {
+          "name": "Arena Sport Premium M3",
+          "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m3.png",
+          "tvgId": "ArenaSportPremiumM3.mk@SD",
+          "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqSVr5S9_a_TNo_sg7gE1yvH",
+          "country": "INT"
+        },
+        {
+          "name": "AS3 Sport TV (1080p)",
+          "logo": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg",
+          "tvgId": "AS3SportTV.ve@SD",
+          "url": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Astrahan.Ru Sport (720p)",
+          "logo": "https://i.imgur.com/BKaEtqL.png",
+          "tvgId": "AstrahanRuSport.ru@SD",
+          "url": "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Awapa Sports TV (1080p) [Not 24/7]",
+          "logo": "https://i.imgur.com/MNw5cJH.jpg",
+          "tvgId": "AwapaSportsTV.sv@SD",
+          "url": "https://mgv-awapa.akamaized.net/hls/live/2104282/MGV_CHANNEL15/master.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "AyM Sports (1080p)",
+          "logo": "https://i.imgur.com/yu3Bpbd.png",
+          "tvgId": "AyMSports.mx@SD",
+          "url": "http://168.196.127.137:6001/play/a06v/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 1 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/fBpLsbC.png",
+          "tvgId": "BahrainSports1.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Bahrain Sports 2 (720p) [Not 24/7]",
+          "logo": "https://i.imgur.com/ZkuZmIo.png",
+          "tvgId": "BahrainSports2.bh@SD",
+          "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "Band Sports (1080p)",
+          "logo": "https://i.imgur.com/EuPvzJe.png",
+          "tvgId": "BandSports.br@SD",
+          "url": "https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 France (720p)",
+          "logo": "https://i.imgur.com/Vtk2cGI.png",
+          "tvgId": "beINSports1.qa@France",
+          "url": "http://92.118.39.47:8081/bein1fr/index.m3u8",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports 1 Turk (1080p)",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+          "tvgId": "beINSports1Turk.tr@SD",
+          "url": "https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F300113394ceebba66c8ad",
+          "country": "INT"
+        },
+        {
+          "name": "beIN Sports English 1 (576p)",
+          "logo": "https://i.imgur.com/uqVwDrB.png",
+          "tvgId": "beINSportsEnglish1.qa@SD",
+          "url": "http://27.124.71.27/beIN_Sports_1/index.m3u8",
+          "country": "INT"
+        }
+      ]
+    }
+  ]
 }
