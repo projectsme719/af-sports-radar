@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>۶ لیگ مهم اروپایی</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+  <header id="appHeader"></header>
+  <main class="container">
+    <section class="player-box" id="playerBox"></section>
+    <div class="pills" id="leaguePills"></div>
+    <div id="leagueGrid" class="grid"></div>
+  </main>
+  <script type="module">
+    import { initChrome, loadSchedule } from "./assets/nav.js";
+    import { createPlayer } from "./assets/player.js";
+    import { renderPlayerBox, renderEventCard } from "./assets/renderers.js";
+
+    initChrome("leagues");
+    renderPlayerBox(document.getElementById("playerBox"));
+    const player = createPlayer();
+    const data = await loadSchedule();
+
+    const LEAGUES = ["Premier League", "La Liga", "Bundesliga", "Serie A", "Ligue 1", "Champions League"];
+    let selected = LEAGUES[0];
+
+    const pills = document.getElementById("leaguePills");
+    const grid = document.getElementById("leagueGrid");
+
+    function draw() {
+      pills.innerHTML = "";
+      LEAGUES.forEach(name => {
+        const b = document.createElement("button");
+        b.className = "pill" + (name === selected ? " active" : "");
+        b.textContent = name;
+        b.onclick = () => { selected = name; draw(); };
+        pills.appendChild(b);
+      });
+
+      const items = (data.european_leagues || []).filter(x => x.league === selected);
+      grid.innerHTML = "";
+      if (!items.length) {
+        grid.innerHTML = `<div class="card">برای ${selected} در این لحظه شبکه/رخداد ثبت نشده است.</div>`;
+        return;
+      }
+      items.forEach(ev => grid.appendChild(renderEventCard(ev, player.play)));
+    }
+    draw();
+  </script>
+</body>
+</html>
