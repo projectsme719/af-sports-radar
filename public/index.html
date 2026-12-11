@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>رادار ورزش افغانستان</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #0f172a; color: #f8fafc; }
+    .card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    a, button { color: #38bdf8; background: none; border: 1px solid #38bdf8; border-radius: 8px; padding: 6px 10px; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>🏅 ورزش و شبکه‌های زنده</h2>
+  <p id="meta">در حال بارگذاری...</p>
+  <div id="list"></div>
+  <script>
+    if (window.Telegram?.WebApp) Telegram.WebApp.ready();
+    fetch("./schedule.json")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("meta").textContent =
+          `کانال‌ها: ${data.total_sports_channels} | آخرین بروزرسانی: ${data.updated_at_utc}`;
+        const wrap = document.getElementById("list");
+        (data.channels || []).slice(0, 50).forEach(ch => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `<strong>${ch.name}</strong> (${ch.country})<br><br>
+            <button onclick="navigator.clipboard.writeText('${ch.url}')">کپی لینک M3U8</button>`;
+          wrap.appendChild(div);
+        });
+      });
+  </script>
+</body>
+</html>
