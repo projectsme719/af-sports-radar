@@ -24,11 +24,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  sync:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,20 +52,31 @@ jobs:
           git add public/schedule.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update afghanistan sports schedule"
+            git pull --rebase --autostash origin main
+            git push
           fi
-          git pull --rebase --autostash origin main
-          git push
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
 
       - name: Verify public directory
         run: |
-          test -d public
+          test -f public/index.html
+          test -f public/schedule.json
           ls -la public
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./public
 
