@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -51,8 +53,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/schedule.json
-          git diff --staged --quiet || git commit -m "chore: update afghanistan sports schedule"
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update afghanistan sports schedule"
+          fi
+          git pull --rebase --autostash origin main
           git push
+
+      - name: Verify public directory
+        run: |
+          test -d public
+          ls -la public
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
