@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ورزش افغانستان | رادار ورزش</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+  <header id="appHeader"></header>
+  <main class="container">
+    <section class="player-box" id="playerBox"></section>
+    <div id="slideshow"></div>
+
+    <div class="section-title"><strong>🔴 در حال پخش</strong></div>
+    <div id="liveList" class="grid"></div>
+
+    <div class="section-title"><strong>📅 رخدادهای هفته‌ای پیش‌رو</strong></div>
+    <div id="weeklyList" class="grid"></div>
+  </main>
+
+  <script type="module">
+    import { initChrome, loadSchedule } from "./assets/nav.js";
+    import { createPlayer } from "./assets/player.js";
+    import { renderPlayerBox, renderSlideshow, renderEventCard } from "./assets/renderers.js";
+
+    initChrome("af");
+    renderPlayerBox(document.getElementById("playerBox"));
+    const player = createPlayer();
+
+    const data = await loadSchedule();
+    const events = data.events || [];
+    const live = events.filter(e => e.status === "live");
+    const upcoming = events.filter(e => e.status !== "live");
+
+    renderSlideshow(document.getElementById("slideshow"), live, player.play);
+
+    const liveBox = document.getElementById("liveList");
+    if (!live.length) liveBox.innerHTML = `<div class="card">مورد زنده‌ای نیست.</div>`;
+    live.forEach(ev => liveBox.appendChild(renderEventCard(ev, player.play)));
+
+    const weekBox = document.getElementById("weeklyList");
+    if (!upcoming.length) weekBox.innerHTML = `<div class="card">رخداد هفته‌ای ثبت نشده است.</div>`;
+    upcoming.forEach(ev => weekBox.appendChild(renderEventCard(ev, player.play)));
+  </script>
+</body>
+</html>
