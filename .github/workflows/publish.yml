@@ -13,8 +13,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: python scripts/publish.py
         env:
-          BOT_TOKEN: ${{ secrets.TG_TOKEN }}
-          CHANNEL_ID: ${{ secrets.TG_CHAT }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
       - run: |
           git config user.name "bot"
